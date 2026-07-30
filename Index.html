@@ -1,0 +1,4204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMHC Top 50 — Company Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDF0EF;
+    --paper-raised:#FFFFFF;
+    --ink:#131D24;
+    --ink-soft:#51606A;
+    --ink-faint:#8B979D;
+    --line:#CBD3D3;
+    --line-soft:#DCE2E1;
+    --brass:#A2652E;
+    --brass-dark:#7E4E24;
+    --brass-tint:#F2E4D3;
+    --sage:#4C6C5A;
+    --sage-tint:#E1EAE3;
+    --plum:#6C4A66;
+    --plum-tint:#EBE1E8;
+    --steel:#385572;
+    --steel-tint:#E1E7EE;
+    --radius:6px;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 32px 80px;
+  }
+  .wrap{max-width:1280px;margin:0 auto;}
+
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  /* ===== Masthead ===== */
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  .titleblock{
+    border:1.5px solid var(--ink);
+    padding:10px 16px;
+    display:inline-flex;
+    flex-direction:column;
+    gap:2px;
+    background:var(--paper-raised);
+  }
+  .titleblock .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.12em;
+    color:var(--brass-dark);
+    text-transform:uppercase;
+  }
+  .titleblock h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+    line-height:1.1;
+  }
+  .titleblock .meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:280px;
+  }
+  .search-box input{
+    width:100%;
+    border:1.5px solid var(--ink);
+    background:var(--paper-raised);
+    padding:10px 12px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--ink);
+    border-radius:0;
+  }
+  .search-box input::placeholder{color:var(--ink-faint);}
+  .search-box input:focus{outline:2px solid var(--brass);outline-offset:-1px;}
+
+  /* ===== Stats strip ===== */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-bottom:22px;
+  }
+  .stat{
+    background:var(--paper-raised);
+    padding:12px 16px;
+  }
+  .stat .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:22px;
+    font-weight:600;
+    color:var(--brass-dark);
+    line-height:1.1;
+  }
+  .stat .lbl{
+    font-size:11px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-top:3px;
+  }
+
+  /* ===== Controls ===== */
+  .controls{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px 18px;
+    margin-bottom:18px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .control-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .control-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-faint);
+    margin-right:4px;
+  }
+  .chip{
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    color:var(--ink-soft);
+    font-size:12.5px;
+    padding:6px 12px;
+    cursor:pointer;
+    border-radius:20px;
+    font-family:'Inter',sans-serif;
+    user-select:none;
+    transition:border-color .12s, color .12s, background .12s;
+    white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--ink-soft);}
+  .chip.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+  .chip .dot{
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    margin-right:6px;
+    vertical-align:middle;
+  }
+  .seg{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+  }
+  .seg button{
+    border:none;
+    background:var(--paper-raised);
+    color:var(--ink-soft);
+    font-size:12.5px;
+    padding:6px 14px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    border-right:1px solid var(--line);
+  }
+  .seg button:last-child{border-right:none;}
+  .seg button.active{background:var(--ink);color:#fff;}
+  select{
+    border:1px solid var(--line);
+    background:var(--paper-raised);
+    color:var(--ink);
+    font-size:12.5px;
+    padding:6px 10px;
+    font-family:'Inter',sans-serif;
+    border-radius:4px;
+  }
+  .view-toggle{margin-left:auto;display:flex;gap:0;border:1px solid var(--ink);border-radius:4px;overflow:hidden;}
+  .view-toggle button{
+    border:none;background:var(--paper-raised);color:var(--ink);
+    padding:7px 14px;font-size:12.5px;cursor:pointer;font-family:'Inter',sans-serif;
+    border-right:1px solid var(--ink);
+  }
+  .view-toggle button:last-child{border-right:none;}
+  .view-toggle button.active{background:var(--ink);color:#fff;}
+  .reset-link{
+    font-size:12px;color:var(--brass-dark);cursor:pointer;text-decoration:underline;
+    font-family:'Inter',sans-serif;
+  }
+  .count-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+
+  /* ===== Table ===== */
+  table{width:100%;border-collapse:collapse;}
+  thead th{
+    text-align:left;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    padding:8px 10px;
+    border-bottom:1.5px solid var(--ink);
+    cursor:pointer;
+    white-space:nowrap;
+    user-select:none;
+    position:sticky;
+    top:0;
+    background:var(--paper);
+  }
+  thead th:hover{color:var(--ink);}
+  thead th .arrow{font-size:9px;margin-left:3px;color:var(--brass-dark);}
+  tbody tr{
+    cursor:pointer;
+    border-bottom:1px solid var(--line-soft);
+    transition:background .1s;
+  }
+  tbody tr:hover{background:var(--paper-raised);}
+  tbody td{padding:10px 10px;vertical-align:top;font-size:13px;}
+  .cell-rank{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    font-size:15px;
+    color:var(--brass-dark);
+    width:44px;
+  }
+  .cell-rank .sub{display:block;font-size:9px;color:var(--ink-faint);font-weight:400;text-transform:uppercase;letter-spacing:.05em;}
+  .cell-name .co{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;}
+  .cell-name .sub{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .cell-units{font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  .cell-units .lbl{display:block;font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;font-family:'Inter',sans-serif;}
+  .cell-units .dash{color:var(--ink-faint);}
+  .tagpill{
+    display:inline-block;
+    font-size:10.5px;
+    padding:2px 8px;
+    border-radius:20px;
+    margin:1px 3px 1px 0;
+    white-space:nowrap;
+  }
+  .pp-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;}
+  .pp-dot .d{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .hq-cell{font-size:12px;color:var(--ink-soft);}
+
+  /* ===== Card view ===== */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+  .card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    cursor:pointer;
+    transition:border-color .12s, transform .12s;
+  }
+  .card:hover{border-color:var(--brass);transform:translateY(-1px);}
+  .card .rank-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+  .card .rank{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--brass-dark);font-size:13px;}
+  .card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 4px;font-weight:600;}
+  .card .sub{font-size:12px;color:var(--ink-soft);margin-bottom:10px;line-height:1.4;}
+  .card .units-row{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px;}
+  .card .units-row div{display:flex;justify-content:space-between;margin-bottom:3px;}
+  .card .units-row .lbl{color:var(--ink-faint);font-family:'Inter',sans-serif;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;}
+  .card .tags{margin-top:10px;}
+
+  /* ===== Detail panel ===== */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(19,29,36,.45);
+    opacity:0;pointer-events:none;transition:opacity .18s;
+    z-index:50;
+  }
+  .backdrop.open{opacity:1;pointer-events:auto;}
+  .panel{
+    position:fixed;top:0;right:0;height:100%;
+    width:min(560px,92vw);
+    background:var(--paper-raised);
+    border-left:2px solid var(--ink);
+    transform:translateX(100%);
+    transition:transform .22s cubic-bezier(.22,.9,.32,1);
+    z-index:51;
+    overflow-y:auto;
+    padding:0 0 60px;
+  }
+  .panel.open{transform:translateX(0);}
+  .panel-head{
+    padding:20px 24px 16px;
+    border-bottom:1.5px solid var(--ink);
+    position:sticky;top:0;background:var(--paper-raised);
+    z-index:2;
+  }
+  .panel-close{
+    position:absolute;top:18px;right:20px;
+    border:1px solid var(--line);background:none;
+    width:30px;height:30px;border-radius:50%;
+    cursor:pointer;font-size:16px;color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .panel-close:hover{border-color:var(--ink);color:var(--ink);}
+  .panel-head .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--brass-dark);
+    text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;
+  }
+  .panel-head h2{font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 40px 6px 0;font-weight:700;}
+  .panel-head .sub{font-size:13px;color:var(--ink-soft);}
+  .panel-body{padding:20px 24px;}
+  .panel-section{margin-bottom:22px;}
+  .panel-section h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-faint);margin:0 0 10px;
+    border-bottom:1px solid var(--line-soft);padding-bottom:6px;
+  }
+  .rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .rank-box{background:var(--paper);border:1px solid var(--line);padding:10px 12px;}
+  .rank-box .num{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:var(--brass-dark);}
+  .rank-box .lbl{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .rank-box .units{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-top:4px;}
+  .panel-body p{font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 8px;}
+  .panel-body .region-block{margin-bottom:10px;}
+  .panel-body .region-block .rlbl{font-size:11px;color:var(--brass-dark);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+  .stake-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .stake-table th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+    text-transform:uppercase;color:var(--ink-faint);padding:5px 6px;
+    border-bottom:1px solid var(--ink);
+  }
+  .stake-table td{padding:6px 6px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  .stake-table .tier-badge{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    background:var(--steel-tint);color:var(--steel);
+    padding:1px 6px;border-radius:10px;
+  }
+  .note-box{
+    background:var(--brass-tint);border-left:3px solid var(--brass);
+    padding:8px 12px;font-size:12px;color:var(--brass-dark);line-height:1.5;margin-top:10px;
+  }
+  .pp-line{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .pp-line .d{width:9px;height:9px;border-radius:50%;}
+
+  ::selection{background:var(--brass-tint);}
+
+  @media(max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .rank-grid{grid-template-columns:1fr;}
+    thead th:nth-child(4),tbody td:nth-child(4),
+    thead th:nth-child(6),tbody td:nth-child(6){display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="titleblock">
+      <div class="eyebrow">Multifamily industry reference</div>
+      <h1>NMHC Top 50 — Company Index</h1>
+      <div class="meta" id="metaLine">76 companies · 2026 edition</div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search company, HQ, CEO, region…">
+    </div>
+  </div>
+
+  <div class="stats" id="statsStrip"></div>
+
+  <div class="controls">
+    <div class="control-group">
+      <span class="control-label">Type</span>
+      <div id="tagChips"></div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Structure</span>
+      <div class="seg" id="structureSeg">
+        <button data-val="all" class="active">All</button>
+        <button data-val="Public">Public</button>
+        <button data-val="Private">Private</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Sort</span>
+      <select id="sortSelect">
+        <option value="rank">Rank</option>
+        <option value="name">Company name</option>
+        <option value="unitsOwned">Units owned</option>
+        <option value="unitsManaged">Units managed</option>
+      </select>
+    </div>
+    <span class="reset-link" id="resetLink" style="display:none;">Reset filters</span>
+    <div class="view-toggle">
+      <button data-val="table" class="active">Table</button>
+      <button data-val="cards">Cards</button>
+    </div>
+  </div>
+
+  <div class="count-line" id="countLine"></div>
+
+  <div id="tableView"></div>
+  <div id="cardsView" style="display:none;"></div>
+
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="panel" id="panel"></div>
+
+<script>
+const DATA = [
+  {
+    "slug": "AEW_Capital_Management_L_P",
+    "name": "AEW Capital Management, L.P.",
+    "subtitle": "Institutional Real Estate Investment Manager — Boston, MA",
+    "ownerRank": 34,
+    "unitsOwned": 31329,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "John Martin",
+    "hq": "Boston, MA",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Privately held. AEW is an independently operated affiliate of Natixis Investment Managers (part of Groupe BPCE, a French banking group) — it is not itself publicly traded.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager / real estate investment advisor. AEW invests on behalf of pension funds, insurance companies, and other institutional clients rather than developing or managing communities directly.",
+    "primaryRegion": "Major U.S. metropolitan markets nationally — AEW's core strategy is diversified across gateway and primary metros rather than concentrated in one region.",
+    "secondaryRegion": "Europe and Asia-Pacific, through AEW's international platforms (offices in London, Paris, Hong Kong, Singapore); domestic debt/capital markets lending activity spans roughly the top 25 U.S. metros.",
+    "stakeholders": [
+      {
+        "name": "Seth Berger",
+        "title": "Director & Chief Financial Officer",
+        "tier": "1",
+        "loc": "Needham Heights, MA"
+      },
+      {
+        "name": "Glen Burdick",
+        "title": "Principal, Government Advisory Services",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Kerri Fay",
+        "title": "Co-Founder, AEW Women's Peer Advising Program",
+        "tier": "1",
+        "loc": "North Andover, MA"
+      },
+      {
+        "name": "Jean-Philippe Gaudin",
+        "title": "Chief Operating Officer (APAC)",
+        "tier": "1",
+        "loc": "Singapore"
+      },
+      {
+        "name": "Allison Husid",
+        "title": "Principal & Senior Portfolio Manager",
+        "tier": "1",
+        "loc": "Boston, MA"
+      },
+      {
+        "name": "Michelle Bates",
+        "title": "Vice President, Asset Management",
+        "tier": "2",
+        "loc": "Los Angeles, CA"
+      },
+      {
+        "name": "Helene Boursier",
+        "title": "Private Debt Director, Infrastructure & Portfolio Manager",
+        "tier": "2",
+        "loc": "Hong Kong"
+      },
+      {
+        "name": "Michael Dopler",
+        "title": "Portfolio Management Director, Acquisitions",
+        "tier": "2",
+        "loc": "Boston, MA"
+      }
+    ],
+    "stakeholderNote": "",
+    "conferencesSpeak": "As an institutional manager, AEW's leadership is most visible at institutional-investor events such as PREA (Pension Real Estate Association) conferences, rather than operator-facing shows; AEW is also NMHC-member-adjacent given its multifamily allocation, so Annual Meeting/OPTECH attendance is likely though not independently confirmed for specific named executives this year.",
+    "conferencesHost": "No evidence found of AEW hosting a public, branded industry conference; it runs periodic institutional-investor briefings and research webinars for clients rather than an open conference.",
+    "docxFile": "AEW_Capital_Management_L_P.docx"
+  },
+  {
+    "slug": "Alliance_Residential",
+    "name": "Alliance Residential",
+    "subtitle": "Multifamily Developer & Operator — Scottsdale, AZ",
+    "ownerRank": 25,
+    "unitsOwned": 38208,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Jay Hiemenz",
+    "hq": "Scottsdale, AZ",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer (also a significant owner). Vertically integrated across development, construction, acquisition, and asset management, operating through the Broadstone (luxury), Prose (workforce housing), Holden (senior living), and Silveray (build-to-rent) brands.",
+    "primaryRegion": "West and Southwest (Arizona HQ; California Inland Empire/Los Angeles, Phoenix, Denver, Las Vegas) and South-Central (Houston, Dallas–Fort Worth).",
+    "secondaryRegion": "Southeast (Orlando, Atlanta, Nashville), Mid-Atlantic (Philadelphia's Main Line), and Northeast — 16 regional offices across 16 states and 39 metro markets in total.",
+    "stakeholders": [
+      {
+        "name": "Brian Austin",
+        "title": "Chief Operating Officer (East)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Nicholas Chapman",
+        "title": "Chief Operating Officer (West)",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Joseph Dominguez",
+        "title": "President, Construction California",
+        "tier": "1",
+        "loc": "Laguna Niguel, CA"
+      },
+      {
+        "name": "Jay Hiemenz",
+        "title": "Chairman & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Phoenix, AZ"
+      },
+      {
+        "name": "Bruce Ward",
+        "title": "Owner",
+        "tier": "1",
+        "loc": "Phoenix, AZ"
+      },
+      {
+        "name": "Kelcie Berry",
+        "title": "Director, Asset Management",
+        "tier": "2",
+        "loc": "Houston, TX"
+      },
+      {
+        "name": "Jonathan Garshick",
+        "title": "Director, Asset Management (West)",
+        "tier": "2",
+        "loc": "Phoenix, AZ"
+      },
+      {
+        "name": "Valorie Clarke",
+        "title": "Regional Manager, Northwest",
+        "tier": "3",
+        "loc": "McMinnville, OR"
+      }
+    ],
+    "stakeholderNote": "",
+    "conferencesSpeak": "Given its #4 NMHC Top Developers ranking, Alliance leadership is a regular presence at NMHC's Annual Meeting and Apartment Strategies Conference, plus NAHB Multifamily and ULI development-focused events; COO Brian Austin was also recently named to the board of Amigos de las Américas (noted in company press, not a real-estate conference).",
+    "conferencesHost": "No evidence found of Alliance hosting its own branded public industry conference.",
+    "docxFile": "Alliance_Residential.docx"
+  },
+  {
+    "slug": "AMC",
+    "name": "AMC",
+    "subtitle": "Apartment Management Consultants, LLC — Third-Party Property Manager, Cottonwood Heights, UT",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 5,
+    "unitsManaged": 156223,
+    "ceo": "Brenda Barrett",
+    "hq": "Cottonwood Heights, UT",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded in 2000 by Greg Wiseman and Brenda Barrett (originally established by David and Howard Schmidt per some records); has grown entirely organically with no mergers or acquisitions in 25 years.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "Intermountain West (Utah base — West Jordan, Salt Lake City, Cottonwood Heights) and broader Mountain West (Colorado, Montana, Arizona).",
+    "secondaryRegion": "National footprint across 43 states, including Texas, the Mid-Atlantic/Southeast (Virginia, West Virginia), and additional Western markets, built through steady organic client growth (10,000+ units added per year since 2019).",
+    "stakeholders": [
+      {
+        "name": "Sean Broughton",
+        "title": "General Managing Partner",
+        "tier": "1",
+        "loc": "Chesapeake, VA"
+      },
+      {
+        "name": "James Gillette",
+        "title": "Owner",
+        "tier": "1",
+        "loc": "Weirton, WV"
+      },
+      {
+        "name": "Michael Kokernak",
+        "title": "Owner",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Daniel Timmino",
+        "title": "Owner",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Roxanne Trotter",
+        "title": "Owner",
+        "tier": "1",
+        "loc": "Houston, TX"
+      },
+      {
+        "name": "Greg Wiseman",
+        "title": "Executive VP, Human Resources (co-founder)",
+        "tier": "1",
+        "loc": "Salt Lake City, UT"
+      },
+      {
+        "name": "Maria Acosta",
+        "title": "Regional Manager, Property",
+        "tier": "3",
+        "loc": "Los Angeles, CA"
+      },
+      {
+        "name": "Shannon Dippenaar",
+        "title": "Regional Manager",
+        "tier": "3",
+        "loc": "Denver, CO"
+      }
+    ],
+    "stakeholderNote": "",
+    "conferencesSpeak": "AMC actively promotes attendance at the NMHC Annual Meeting (2026 LinkedIn posts confirm the team seeking client meetings in Las Vegas); no specific named speaking engagement confirmed beyond attendance/booth-style presence.",
+    "conferencesHost": "No evidence found of AMC hosting a public industry conference.",
+    "docxFile": "AMC.docx"
+  },
+  {
+    "slug": "American_Landmark",
+    "name": "American Landmark",
+    "subtitle": "Vertically Integrated Owner-Operator — Tampa, FL",
+    "ownerRank": 27,
+    "unitsOwned": 36611,
+    "mgrRank": 49,
+    "unitsManaged": 36611,
+    "ceo": "Joe Lubeck",
+    "hq": "Tampa, FL",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Owner-operator (vertically integrated; self-manages its own portfolio rather than functioning as a third-party manager).",
+    "primaryRegion": "Southeast / Sun Belt (Florida HQ — Tampa; also Charlotte and Charleston, NC/SC).",
+    "secondaryRegion": "Texas (Dallas–Fort Worth), Midwest (Chicago), and additional Sun Belt markets (Las Vegas, West Palm Beach), based on its regional VP and community-manager footprint.",
+    "stakeholders": [
+      {
+        "name": "Stacey Bondar",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "East Petersburg, PA"
+      },
+      {
+        "name": "Barbara Carley",
+        "title": "Senior Vice President, Principal",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      },
+      {
+        "name": "Debra Claytor",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "Plano, TX"
+      },
+      {
+        "name": "James Miller",
+        "title": "President, CFO & General Partner",
+        "tier": "1",
+        "loc": "Tampa, FL"
+      },
+      {
+        "name": "Scott Gagnon",
+        "title": "EVP, Accounting & Asset Management",
+        "tier": "2",
+        "loc": "Tampa, FL"
+      },
+      {
+        "name": "David Joyce",
+        "title": "EVP & Managing Director, Portfolio Construction",
+        "tier": "2",
+        "loc": "Tampa, FL"
+      },
+      {
+        "name": "Patrick Manyeki",
+        "title": "VP, Asset Management / Corporate Sustainability & ESG",
+        "tier": "2",
+        "loc": "Palm Beach Gardens, FL"
+      }
+    ],
+    "stakeholderNote": "",
+    "conferencesSpeak": "As a Top 50 owner/manager, American Landmark's leadership is expected at NMHC's Annual Meeting and OPTECH Conference; no specific 2026 speaking slot for a named executive was found in public sources.",
+    "conferencesHost": "No evidence found of American Landmark hosting its own branded industry conference.",
+    "docxFile": "American_Landmark.docx"
+  },
+  {
+    "slug": "AMLI_Residential",
+    "name": "AMLI Residential",
+    "subtitle": "Institutional Owner-Developer — Chicago, IL",
+    "ownerRank": 48,
+    "unitsOwned": 27258,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Fred Schreiber",
+    "hq": "Chicago, IL",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Privately held. AMLI was a publicly traded REIT (NYSE: AML) until it was taken private in 2014 by an investor group reported to include Northwestern Mutual and a Prime Property Fund account; it has operated as a private institutional platform since.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-developer (privately held but institutionally capitalized).",
+    "primaryRegion": "Sun Belt and Midwest — Illinois (Chicago HQ), Texas (Dallas, Bryan/College Station), Georgia (Atlanta), and Colorado (Denver).",
+    "secondaryRegion": "Florida (Fort Lauderdale) and additional Sun Belt/Southeast growth markets.",
+    "stakeholders": [
+      {
+        "name": "Maria Banks",
+        "title": "President & CEO, AMLI Management Co. (per company Contacts data — note NMHC lists Fred Schreiber as CEO of AMLI Residential; the two titles may reflect the parent company vs. the management-company subsidiary)",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      },
+      {
+        "name": "Daniel Gladden",
+        "title": "President, Region (East)",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      },
+      {
+        "name": "Traci Hall",
+        "title": "President, Region (West)",
+        "tier": "1",
+        "loc": "McKinney, TX"
+      },
+      {
+        "name": "Stephan Maritz",
+        "title": "EVP, CFO & Treasurer",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      },
+      {
+        "name": "Kenneth Veltri",
+        "title": "EVP, Asset Management",
+        "tier": "2",
+        "loc": "Schererville, IN"
+      },
+      {
+        "name": "Michelle Baxter",
+        "title": "Vice President, Area",
+        "tier": "2",
+        "loc": "Temple, TX"
+      }
+    ],
+    "stakeholderNote": "Note: the Contacts data lists Maria Banks as President & CEO of AMLI Management Co.; NMHC's official 2026 list names Fred Schreiber as AMLI's CEO. Both are presented here rather than reconciled, since they may refer to different corporate entities within the AMLI structure.",
+    "conferencesSpeak": "As a Top 50 owner, AMLI leadership is expected at NMHC's Annual Meeting/OPTECH; no specific 2026 named speaking engagement was found in public sources.",
+    "conferencesHost": "No evidence found of AMLI hosting its own branded industry conference.",
+    "docxFile": "AMLI_Residential.docx"
+  },
+  {
+    "slug": "Arqline",
+    "name": "Arqline",
+    "subtitle": "Technology-Enabled Third-Party Operator — successor to RKW Residential & Quarterra Living",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 40,
+    "unitsManaged": 45026,
+    "ceo": "Jessica Beck",
+    "hq": "Colorado (Denver)",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Arqline is the 2026-launched unified operating platform of Alfred (a venture-backed residential-technology company), combining RKW Residential (acquired 2022) and A Residential/Quarterra Living (merged 2025, itself formerly Lennar Multifamily Communities).",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager (technology-enabled operating platform).",
+    "primaryRegion": "Sun Belt (Charlotte, Atlanta, Orlando) and Mountain West (Denver) — drawing on the former Quarterra Living and RKW Residential footprints.",
+    "secondaryRegion": "Broader 31-market national footprint inherited from RKW Residential and Quarterra Living, including Pacific Coast markets (Seattle, Northern California/Nevada) and the Northeast.",
+    "stakeholders": [
+      {
+        "name": "Christopher Gillies",
+        "title": "City President (Denver)",
+        "tier": "1",
+        "loc": "Denver, CO"
+      },
+      {
+        "name": "Bradley Greiwe",
+        "title": "Chief Executive Officer (legacy Quarterra title)",
+        "tier": "1",
+        "loc": "Charlotte, NC"
+      },
+      {
+        "name": "Jesse Herzog",
+        "title": "Division President – Northern California & Nevada",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Daniel Lee",
+        "title": "Division President",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Bradley Reisinger",
+        "title": "Regional President (West)",
+        "tier": "1",
+        "loc": "Seattle, WA"
+      },
+      {
+        "name": "Dalton Gress",
+        "title": "Director, Asset Management",
+        "tier": "2",
+        "loc": "Charlotte, NC"
+      },
+      {
+        "name": "Donald Lu",
+        "title": "Senior VP, Asset Management",
+        "tier": "2",
+        "loc": "California"
+      }
+    ],
+    "stakeholderNote": "Important caveat: these Contacts-tab records use @quarterra.com email addresses and reflect the legacy Quarterra Living leadership structure prior to the 2026 Arqline rebrand. Current public reporting names Jessica Beck (Alfred co-founder/CEO) as Arqline's CEO — a title not reflected below.",
+    "conferencesSpeak": "Arqline's 2026 launch was covered via trade press (Multifamily Executive, Propmodo, citybiz) rather than announced at a named industry conference; CEO Jessica Beck has given interviews (e.g., Multifamily Dive) discussing the platform's strategy.",
+    "conferencesHost": "No evidence found of Arqline hosting its own branded industry conference; its 2026 platform launch was a press/media event rather than a conference.",
+    "docxFile": "Arqline.docx"
+  },
+  {
+    "slug": "Asset_Living",
+    "name": "Asset Living",
+    "subtitle": "Third-Party Property Manager — Houston, TX",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 2,
+    "unitsManaged": 446427,
+    "ceo": "Ryan McGrath",
+    "hq": "Houston, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held, private-equity-backed. Currently (2026) being acquired by New Mountain Capital in a deal valued at over $2B; previously owned by Roark Capital. CEO Ryan McGrath is expected to remain involved post-transaction.",
+    "tags": [
+      "Third-Party Manager",
+      "PE / Investment Fund"
+    ],
+    "classification": "Third-party property manager (largest pure third-party multifamily manager in the U.S. by units).",
+    "primaryRegion": "South-Central and Southeast (Houston, TX HQ; Atlanta, GA divisional hub).",
+    "secondaryRegion": "National footprint across 40+ states, including the West Coast (San Francisco), Pacific Northwest (Portland), and Southwest (Phoenix), per its division-president network; also the nation's largest third-party student-housing manager (15 consecutive years per Student Housing Business).",
+    "stakeholders": [
+      {
+        "name": "Marti Burrows",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "Craig Carter",
+        "title": "Principal",
+        "tier": "1",
+        "loc": "Fort Smith, AR"
+      },
+      {
+        "name": "Michael Clark",
+        "title": "Principal",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Pauline Houchins",
+        "title": "Division President",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "Karen Key",
+        "title": "Division President (East)",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "Stacey Lecocke",
+        "title": "Division President",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Vanessa Siebern",
+        "title": "Division President",
+        "tier": "1",
+        "loc": "Napa, CA"
+      },
+      {
+        "name": "Nicole Clark",
+        "title": "VP, Portfolio Governance",
+        "tier": "2",
+        "loc": "Atlanta, GA"
+      }
+    ],
+    "stakeholderNote": "",
+    "conferencesSpeak": "Given its #2 NMHC Manager ranking and #1 student-housing-manager status, Asset Living leadership is a regular presence at NMHC's Annual Meeting/OPTECH and the NMHC Student Housing Conference; specific named 2026 speaking slots were not confirmed in public sources.",
+    "conferencesHost": "No evidence found of Asset Living hosting its own branded public industry conference.",
+    "docxFile": "Asset_Living.docx"
+  },
+  {
+    "slug": "Avenue5_Residential",
+    "name": "Avenue5 Residential",
+    "subtitle": "Third-Party Property Manager — Seattle, WA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 6,
+    "unitsManaged": 153968,
+    "ceo": "Walt Smith",
+    "hq": "Seattle, WA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded in 2014 (through the combination of several regional property-management operators); reported by PitchBook as a private company.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "Pacific Northwest (Seattle HQ) and Mountain West (Denver).",
+    "secondaryRegion": "Southwest/Central U.S. (per its \"Division President, Southwest & Central (North)\" role) and expanding East Coast presence, including New York City.",
+    "stakeholders": [
+      {
+        "name": "Nicholas Chambers",
+        "title": "Designated & Principal & Responsible Broker",
+        "tier": "1",
+        "loc": "New York, NY"
+      },
+      {
+        "name": "Stephen Davis",
+        "title": "Designated & Principal & Responsible Broker",
+        "tier": "1",
+        "loc": "Denver, CO"
+      },
+      {
+        "name": "Lesa LaRocca",
+        "title": "Division President, Southwest & Central (North)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "",
+    "conferencesSpeak": "As a Top 10 NMHC manager, Avenue5 leadership is expected at NMHC's Annual Meeting/OPTECH; no specific named 2026 speaking engagement was found in public sources.",
+    "conferencesHost": "No evidence found of Avenue5 hosting its own branded public industry conference.",
+    "docxFile": "Avenue5_Residential.docx"
+  },
+  {
+    "slug": "Greystar",
+    "name": "Greystar",
+    "subtitle": "Fully Integrated Global Real Estate Company — Charleston, SC",
+    "ownerRank": 1,
+    "unitsOwned": 119160,
+    "mgrRank": 1,
+    "unitsManaged": 1014091,
+    "ceo": "Bob Faith",
+    "hq": "Charleston, SC",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Institutional",
+      "Third-Party Manager",
+      "Developer"
+    ],
+    "classification": "Fully integrated institutional real estate company spanning third-party property management, institutional investment management (~$35B+ AUM), and development — the largest apartment operator in the U.S. by a wide margin.",
+    "primaryRegion": "All major U.S. metro markets — Greystar's scale makes it the largest operator nationally, headquartered in Charleston, SC with additional major U.S. offices.",
+    "secondaryRegion": "International: United Kingdom, Continental Europe (France, Germany, Ireland, Netherlands, Spain), Asia-Pacific (Australia, China, Japan), and South America (Brazil, Chile), plus Canada and Mexico in North America.",
+    "stakeholders": [
+      {
+        "name": "Bob Faith",
+        "title": "Founder, Chairman & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Charleston, SC"
+      },
+      {
+        "name": "Jodi Bearden",
+        "title": "Chief Administrative Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Wes Fuller",
+        "title": "Chief Investment Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "David Koysza",
+        "title": "Chief Legal Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Derek Ramsey",
+        "title": "Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Toni Eubanks",
+        "title": "EMD, Greystar Management Services",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Ed Boyd",
+        "title": "Senior Managing Director, Americas Principal Business",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Rachael Brittingham",
+        "title": "Senior Managing Director, Investor Relations",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Greystar's public leadership page (greystar.com), not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Greystar leadership is highly visible industry-wide: CIO Wes Fuller regularly speaks at GRI Club real estate investor events (e.g., on Latin American multifamily opportunities); CEO Bob Faith received PERE's North America Industry Figure of the Year award (2018) and is a repeat Glassdoor Top CEO honoree. Greystar is a fixture at NMHC's Annual Meeting and OPTECH Conference given its #1 ranking on every major NMHC list.",
+    "conferencesHost": "No evidence found of Greystar hosting its own named public industry conference, though it runs large-scale internal leadership and investor events.",
+    "docxFile": "Greystar.docx"
+  },
+  {
+    "slug": "Morgan_Properties",
+    "name": "Morgan Properties",
+    "subtitle": "Privately Held Multifamily Owner-Operator — Conshohocken, PA",
+    "ownerRank": 2,
+    "unitsOwned": 110475,
+    "mgrRank": 11,
+    "unitsManaged": 111132,
+    "ceo": "Jonathan Morgan, Jason Morgan",
+    "hq": "Conshohocken, PA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held, family-founded (by Mitchell Morgan in 1985).",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Owner-operator (self-managed; institutional scale, family-controlled).",
+    "primaryRegion": "Mid-Atlantic and Northeast (Pennsylvania HQ — Conshohocken).",
+    "secondaryRegion": "Southeast/Sun Belt and Midwest, following major recent portfolio acquisitions that expanded Morgan's footprint to roughly 20 states.",
+    "stakeholders": [
+      {
+        "name": "Mitchell Morgan",
+        "title": "Chairman & Founder",
+        "tier": "1",
+        "loc": "Conshohocken, PA"
+      },
+      {
+        "name": "Jonathan Morgan",
+        "title": "Co-Chief Executive Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jason Morgan",
+        "title": "Co-Chief Executive Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Greg Curci",
+        "title": "Chief Operating Officer (first COO, appointed 2026)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Marina Dikos",
+        "title": "Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Rimas Petrulis",
+        "title": "Chief Investment Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Samantha McQuown",
+        "title": "Head of Property Management",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Stephen Waters",
+        "title": "Chief Capital Officer",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Morgan Properties' public leadership page and Feb. 2026 leadership-change press release, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As the #2 NMHC owner, Morgan Properties' leadership is expected at NMHC's Annual Meeting/OPTECH; no specific named 2026 speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Morgan Properties hosting its own branded public industry conference.",
+    "docxFile": "Morgan_Properties.docx"
+  },
+  {
+    "slug": "MAA_Mid_America_Apartment_Communities_Inc",
+    "name": "MAA (Mid-America Apartment Communities, Inc.)",
+    "subtitle": "Publicly Traded REIT — Germantown, TN",
+    "ownerRank": 3,
+    "unitsOwned": 103083,
+    "mgrRank": 12,
+    "unitsManaged": 103083,
+    "ceo": "Brad Hill",
+    "hq": "Germantown, TN",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: MAA). MAA is a REIT and S&P 500 company.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator-developer (public REIT).",
+    "primaryRegion": "Sun Belt — the Southeast and Texas/South-Central markets are MAA's historic core.",
+    "secondaryRegion": "Southwest (Phoenix, per past expansion announcements) and additional high-growth Sun Belt/Southwest metros as MAA continues geographic diversification.",
+    "stakeholders": [
+      {
+        "name": "Brad Hill",
+        "title": "President & Chief Investment Officer (named CEO on NMHC's 2026 list; see note)",
+        "tier": "1",
+        "loc": "Germantown, TN"
+      },
+      {
+        "name": "H. Eric Bolton, Jr.",
+        "title": "Chairman and CEO (per company IR materials)",
+        "tier": "1",
+        "loc": "Germantown, TN"
+      },
+      {
+        "name": "Albert M. Campbell, III",
+        "title": "EVP & Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Thomas L. Grimes, Jr.",
+        "title": "EVP & Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Robert J. DelPriore",
+        "title": "EVP, General Counsel & Secretary",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Tim Argo",
+        "title": "EVP, Chief Strategy and Analysis Officer",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Joe Fracchia",
+        "title": "EVP, Chief People and Technology Officer",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Note: NMHC's official 2026 list names Brad Hill as MAA's CEO, while MAA's own investor-relations materials still list H. Eric Bolton, Jr. as Chairman & CEO with Hill as President & CIO. Both are presented here rather than reconciled, as this may reflect a recent/pending transition not yet fully updated across sources.",
+    "conferencesSpeak": "MAA executives presented at the BofA Securities 2025 Global Real Estate Conference in New York, discussing the company's Sun Belt/Southwest focus; as a public REIT, MAA also participates in NAREIT investor conferences and quarterly earnings calls.",
+    "conferencesHost": "No evidence found of MAA hosting its own branded public industry conference.",
+    "docxFile": "MAA_Mid_America_Apartment_Communities_Inc.docx"
+  },
+  {
+    "slug": "Nuveen_Real_Estate",
+    "name": "Nuveen Real Estate",
+    "subtitle": "Institutional Real Estate Investment Manager — Charlotte, NC",
+    "ownerRank": 5,
+    "unitsOwned": 86990,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Mike Sales",
+    "hq": "Charlotte, NC",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held (not independently traded). Nuveen is the investment management arm of TIAA (Teachers Insurance and Annuity Association of America), a large U.S. financial services/retirement organization.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager (real estate investment advisor for pension funds, insurers, and other institutional clients).",
+    "primaryRegion": "U.S. Cities Multifamily Strategy invests broadly and diversified across major U.S. metros nationally, rather than one concentrated region.",
+    "secondaryRegion": "Global platform spanning the Americas, Europe, and Asia-Pacific (offices in Abu Dhabi, Shanghai, Vienna, Zurich, and more), part of a $371B+ private-markets platform.",
+    "stakeholders": [
+      {
+        "name": "Mike Sales",
+        "title": "CEO, Nuveen Real Assets & Real Estate",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Chad W. Phillips",
+        "title": "Global Head of Nuveen Real Estate (appointed 2025)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Shawn Lese",
+        "title": "Chief Investment Officer & Head of Funds Management, Americas",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Donald Hall",
+        "title": "Global Head of Research, Real Estate",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Cameron Jones",
+        "title": "Portfolio Manager, U.S. Cities Multifamily Strategy",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Nuveen's public leadership pages, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Mike Sales is described as a regular contributor to real estate media and industry conferences/roundtables (per company bio); as a major institutional manager, Nuveen executives are frequent presenters at PREA (Pension Real Estate Association) events and similar institutional-investor forums.",
+    "conferencesHost": "No evidence found of Nuveen hosting its own branded public multifamily conference; it does run client webinars and a published research series (the \"Real Advantage\" series).",
+    "docxFile": "Nuveen_Real_Estate.docx"
+  },
+  {
+    "slug": "Equity_Residential",
+    "name": "Equity Residential",
+    "subtitle": "Publicly Traded REIT — Chicago, IL (pending merger with AvalonBay)",
+    "ownerRank": 6,
+    "unitsOwned": 85190,
+    "mgrRank": 15,
+    "unitsManaged": 85190,
+    "ceo": "Mark Parrell",
+    "hq": "Chicago, IL",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: EQR). Equity Residential is a REIT and S&P 500 company — pending the AvalonBay merger, after which it will continue as a public company under a new name (TBD).",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator (public REIT).",
+    "primaryRegion": "Historic coastal gateway markets — Boston, New York/New Jersey, Washington D.C., Southern California, San Francisco, and Seattle.",
+    "secondaryRegion": "Sun Belt expansion markets, including Denver, Atlanta, Dallas–Fort Worth, and Austin, as EQR has pushed to generate a higher share of NOI from higher-growth regions.",
+    "stakeholders": [
+      {
+        "name": "Mark Parrell",
+        "title": "Chief Executive Officer (current, pre-merger)",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      },
+      {
+        "name": "Michael Manelis",
+        "title": "Chief Operating Officer — to become EVP & COO of the combined company",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Alec Brackenridge",
+        "title": "Chief Investment Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Benjamin W. Schall",
+        "title": "AvalonBay CEO — to become President & CEO of the combined company upon merger close",
+        "tier": "1",
+        "loc": "Arlington, VA"
+      },
+      {
+        "name": "Steve Sterrett",
+        "title": "EQR Lead Independent Trustee — to become Board Chair of the combined company",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from public company disclosures (SEC 8-K filings, investor press releases), not the Contacts-tab spreadsheet. Leadership listed reflects both EQR's current standalone team and the announced post-merger combined-company roles.",
+    "conferencesSpeak": "As a public REIT, Equity Residential executives regularly present at NAREIT investor conferences and quarterly earnings calls; CIO Alec Brackenridge has discussed the company's Sun Belt acquisition strategy publicly on earnings calls covered by trade press (CoStar).",
+    "conferencesHost": "No evidence found of Equity Residential hosting its own branded public industry conference beyond standard investor-day/earnings-call events typical of a public REIT.",
+    "docxFile": "Equity_Residential.docx"
+  },
+  {
+    "slug": "Cortland",
+    "name": "Cortland",
+    "subtitle": "Vertically Integrated Multifamily Owner-Developer-Operator — Atlanta, GA",
+    "ownerRank": 7,
+    "unitsOwned": 81258,
+    "mgrRank": 17,
+    "unitsManaged": 81979,
+    "ceo": "Steven DeFrancis",
+    "hq": "Atlanta, GA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Vertically integrated owner-developer-operator (private, founder-led).",
+    "primaryRegion": "Southeast, Midwest, and Texas (Atlanta HQ); also active in Tampa/St. Petersburg, Dallas-Ft. Worth, and Northern Virginia/D.C.",
+    "secondaryRegion": "United Kingdom — Cortland operates development, investment, and property-management services supporting the UK build-to-rent sector.",
+    "stakeholders": [
+      {
+        "name": "Steven DeFrancis",
+        "title": "Founder & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "David Dickson",
+        "title": "Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Mike Altman",
+        "title": "Chief Investment Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Brad Brown",
+        "title": "Chief Acquisitions Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jason Kern",
+        "title": "President, Investment Management",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Scott Moore",
+        "title": "Chief Technology Officer",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Victoria Quinlan",
+        "title": "President, Europe",
+        "tier": "2",
+        "loc": "United Kingdom"
+      }
+    ],
+    "stakeholderNote": "Sourced from Cortland's public leadership page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Founder/CEO Steven DeFrancis is active with NMHC and the Urban Land Institute, and has spoken at industry events including GreenPearl conferences; he previously received ApartmentBuildings.com's AB 100 Owner/Investor of the Year award.",
+    "conferencesHost": "No evidence found of Cortland hosting its own branded public industry conference.",
+    "docxFile": "Cortland.docx"
+  },
+  {
+    "slug": "The_Related_Companies_LP",
+    "name": "The Related Companies, LP",
+    "subtitle": "Privately Held Real Estate Developer — New York, NY",
+    "ownerRank": 8,
+    "unitsOwned": 80720,
+    "mgrRank": 33,
+    "unitsManaged": 58411,
+    "ceo": "Jeff Blau",
+    "hq": "New York, NY",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer (diversified across mixed-use, market-rate residential, affordable housing, condominiums, retail, office, and — as of 2025 — data centers via Related Digital).",
+    "primaryRegion": "New York City / Northeast (HQ New York, NY — signature projects include Hudson Yards and Time Warner Center).",
+    "secondaryRegion": "Additional U.S. offices in Chicago, Boston, Los Angeles, and San Francisco, plus an international office in London.",
+    "stakeholders": [
+      {
+        "name": "Jeff Blau",
+        "title": "Chief Executive Officer & Partner",
+        "tier": "1",
+        "loc": "New York, NY"
+      },
+      {
+        "name": "Stephen M. Ross",
+        "title": "Founder & Non-Executive Chairman (stepped down as executive chairman, 2024)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Bruce Beal, Jr.",
+        "title": "President",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Kenneth Wong",
+        "title": "Senior leadership (per 2024 company update, jointly runs the company with Blau and Beal)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from public profiles and press (Wikipedia, Inman, Commercial Observer), not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "CEO Jeff Blau is a frequent industry speaker and panelist (e.g., ULI events, Wharton programs) and serves on the boards of the Real Estate Roundtable and Urban Land Institute; he has spoken at events like Global Connect at the Mandarin Oriental.",
+    "conferencesHost": "No evidence found of Related hosting its own branded public industry conference.",
+    "docxFile": "The_Related_Companies_LP.docx"
+  },
+  {
+    "slug": "Hunt_Companies",
+    "name": "Hunt Companies",
+    "subtitle": "Diversified National Developer, Investor & Manager — El Paso, TX",
+    "ownerRank": 9,
+    "unitsOwned": 79997,
+    "mgrRank": 21,
+    "unitsManaged": 74655,
+    "ceo": "Chris Hunt",
+    "hq": "El Paso, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Hunt Companies is part of the broader Hunt family of companies (a privately owned group headquartered in Texas), founded in 1947.",
+    "tags": [
+      "Developer",
+      "Syndicator"
+    ],
+    "classification": "Diversified developer, investor, and manager of real assets — spans military housing (Hunt Military Communities), affordable-housing tax-credit syndication (Hunt Capital Partners, a LIHTC syndicator), infrastructure (Amber Infrastructure Group), and construction (Moss & Associates). Because of the Hunt Capital Partners affiliate, Hunt also has a genuine syndicator dimension alongside its owner/developer role.",
+    "primaryRegion": "Texas/Southwest (El Paso, TX HQ).",
+    "secondaryRegion": "National footprint via U.S. military base housing communities nationwide, plus affordable-housing tax-credit investments across multiple states.",
+    "stakeholders": [
+      {
+        "name": "Chris Hunt",
+        "title": "Chief Executive Officer (since 2015)",
+        "tier": "1",
+        "loc": "El Paso, TX"
+      },
+      {
+        "name": "Woody Hunt",
+        "title": "Chairman",
+        "tier": "1",
+        "loc": "El Paso, TX"
+      },
+      {
+        "name": "Mike Hunt",
+        "title": "Vice Chair, Board of Directors",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Ryan Luxon",
+        "title": "President, Hunt Development Group / Chief Investment Officer, Hunt Investment Management",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Hunt Companies' public leadership pages, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As a Top 10 NMHC owner, Hunt leadership is expected at NMHC's Annual Meeting; the company is also active in military-housing-specific forums given its Hunt Military Communities business. No specific named 2026 speaking slot was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Hunt Companies hosting its own branded public industry conference.",
+    "docxFile": "Hunt_Companies.docx"
+  },
+  {
+    "slug": "Monarch_Investment_Management_Group",
+    "name": "Monarch Investment & Management Group",
+    "subtitle": "Privately Held, Founder-Owned Apartment Investor/Manager — Franktown, CO",
+    "ownerRank": 10,
+    "unitsOwned": 78830,
+    "mgrRank": 19,
+    "unitsManaged": 78830,
+    "ceo": "Bob Nicolls",
+    "hq": "Franktown, CO",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held, closely held by its founders (not backed by an outside PE sponsor per available records — has raised modest outside capital, reportedly $12.6M, per Tracxn).",
+    "tags": [
+      "Regional / Local"
+    ],
+    "classification": "Owner-operator, founder/family-controlled (grew from a regional Colorado firm into a national Top 10 owner-manager).",
+    "primaryRegion": "Mountain West (Colorado HQ — Franktown), expanded from an original 1992/2004 founding base.",
+    "secondaryRegion": "National footprint across roughly twenty states, per company materials — specific regional weighting beyond the Colorado home base was not independently confirmed.",
+    "stakeholders": [
+      {
+        "name": "Bob Nicolls",
+        "title": "Founder, President, CEO & Owner",
+        "tier": "1",
+        "loc": "Franktown, CO"
+      },
+      {
+        "name": "Kathy Nicolls",
+        "title": "Director & Owner",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Chuck Lavezzi",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from public profiles (Zippia, Tracxn, Capdex), not the Contacts-tab spreadsheet — Monarch's leadership bench is thin in public sources relative to other Top 10 owners, consistent with its closely held, founder-run structure.",
+    "conferencesSpeak": "As a Top 10 NMHC owner, Monarch leadership is expected at NMHC's Annual Meeting; no specific named 2026 speaking engagement was found in public sources.",
+    "conferencesHost": "No evidence found of Monarch hosting its own branded public industry conference.",
+    "docxFile": "Monarch_Investment_Management_Group.docx"
+  },
+  {
+    "slug": "FPA_Multifamily",
+    "name": "FPA Multifamily",
+    "subtitle": "Institutional Private-Equity Real Estate Fund Manager — San Francisco, CA",
+    "ownerRank": 11,
+    "unitsOwned": 72853,
+    "mgrRank": 22,
+    "unitsManaged": 72853,
+    "ceo": "Gregory Fowler (Managing Partner)",
+    "hq": "San Francisco, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. FPA has raised nine discretionary institutional real estate funds (private-equity style closed-end vehicles) and reports ~$75.8M in disclosed outside funding per Tracxn, though its real capital base is its institutional fund LPs.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager (vertically integrated principal investment organization using institutional private equity for apartment investments; also self-manages its portfolio via affiliated property-management and general-contracting companies).",
+    "primaryRegion": "West Coast (San Francisco HQ; also Irvine, CA office) and a growing Midwest presence (notable concentration in the Chicago area).",
+    "secondaryRegion": "Regional offices in Atlanta, Dallas, Denver, Minneapolis, and Portland, giving FPA a Sun Belt and Mountain West secondary footprint.",
+    "stakeholders": [
+      {
+        "name": "Gregory A. (Greg) Fowler",
+        "title": "Founder & Managing Partner",
+        "tier": "1",
+        "loc": "San Francisco, CA (also associated with Santa Barbara, CA)"
+      },
+      {
+        "name": "Dana Aschbacher",
+        "title": "Supports Acquisitions leadership",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Jason Lewis",
+        "title": "Acquisitions Officer",
+        "tier": "2",
+        "loc": "Western U.S."
+      },
+      {
+        "name": "Malcolm Sun",
+        "title": "Acquisitions Officer",
+        "tier": "2",
+        "loc": "Western U.S."
+      },
+      {
+        "name": "Quentin Tedesco",
+        "title": "Acquisitions Officer",
+        "tier": "2",
+        "loc": "Western U.S."
+      }
+    ],
+    "stakeholderNote": "Sourced from FPA Multifamily's public team page (fpamf.com), not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Founder Greg Fowler serves on the boards of the National Multifamily Housing Council, the Pension Real Estate Association (PREA), and the Urban Land Institute (ULI) — giving FPA a strong presence at NMHC's Annual Meeting and PREA institutional-investor events.",
+    "conferencesHost": "No evidence found of FPA hosting its own branded public industry conference.",
+    "docxFile": "FPA_Multifamily.docx"
+  },
+  {
+    "slug": "Edward_Rose_Building_Enterprise",
+    "name": "Edward Rose Building Enterprise",
+    "subtitle": "Family-Owned Developer & Owner-Operator — Bloomfield Hills, MI",
+    "ownerRank": 12,
+    "unitsOwned": 72648,
+    "mgrRank": 24,
+    "unitsManaged": 72648,
+    "ceo": "Warren Rose",
+    "hq": "Bloomfield Hills, MI",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held, family-owned (Edward Rose & Sons), now in its fourth generation of family leadership.",
+    "tags": [
+      "Regional / Local"
+    ],
+    "classification": "Owner-developer-operator (vertically integrated; regional-to-national scale but still family-controlled, closer to a large regional/local operator that has grown substantially).",
+    "primaryRegion": "Midwest — Michigan (HQ Bloomfield Hills; also Kalamazoo and Flint offices) and Indiana (Indianapolis office).",
+    "secondaryRegion": "Expanded footprint 'from Nebraska to the Carolinas,' with additional development activity in Ohio and Virginia through affiliate Occidental Development.",
+    "stakeholders": [
+      {
+        "name": "Warren Rose",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Bloomfield Hills, MI"
+      }
+    ],
+    "stakeholderNote": "Edward Rose is a closely held family company with very limited public executive-team disclosure beyond its CEO; sourced from company materials and Dun & Bradstreet, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named conference speaking engagements were found in public sources; as a Top 15 NMHC owner, standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of Edward Rose hosting its own branded public industry conference.",
+    "docxFile": "Edward_Rose_Building_Enterprise.docx"
+  },
+  {
+    "slug": "Weidner_Apartment_Homes",
+    "name": "Weidner Apartment Homes",
+    "subtitle": "Privately Held Multifamily Owner & Operator — Kirkland, WA",
+    "ownerRank": 13,
+    "unitsOwned": 70399,
+    "mgrRank": 25,
+    "unitsManaged": 70139,
+    "ceo": "W. Dean Weidner",
+    "hq": "Kirkland, WA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held, founder-owned since 1977.",
+    "tags": [
+      "Regional / Local"
+    ],
+    "classification": "Owner-operator (vertically integrated investment and property-management company).",
+    "primaryRegion": "Pacific Northwest (Washington HQ) and Mountain West/Southwest (Colorado, Utah, Arizona, Texas).",
+    "secondaryRegion": "Alaska, upper Midwest (Minnesota, North Dakota, Wisconsin), Arkansas/Oklahoma, and four Canadian provinces (British Columbia, Alberta, Saskatchewan, Manitoba) — a notably binational footprint for a company this size.",
+    "stakeholders": [
+      {
+        "name": "W. Dean Weidner",
+        "title": "Founder",
+        "tier": "1",
+        "loc": "Kirkland, WA"
+      },
+      {
+        "name": "Lonna Torchia",
+        "title": "Executive Vice President (Executive Leadership Team)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Ben Katon",
+        "title": "Chief Capital Markets Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Yong Zhou",
+        "title": "Vice President of Accounting",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Weidner's public press releases and LeadIQ/ZoomInfo profiles, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named conference speaking engagements were found in public sources; as a Top 15 NMHC owner (12th-largest private apartment owner in the U.S. per company materials), standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of Weidner hosting its own branded public industry conference.",
+    "docxFile": "Weidner_Apartment_Homes.docx"
+  },
+  {
+    "slug": "The_Michaels_Organization",
+    "name": "The Michaels Organization",
+    "subtitle": "Nation's Largest Private-Sector Affordable Housing Owner — Camden, NJ",
+    "ownerRank": 14,
+    "unitsOwned": 68610,
+    "mgrRank": 20,
+    "unitsManaged": 76863,
+    "ceo": "Mark Morgan",
+    "hq": "Camden, NJ",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer / owner-operator — the nation's largest private-sector owner and developer of affordable housing, also active in military, student, and market-rate housing.",
+    "primaryRegion": "Mid-Atlantic and Northeast (New Jersey HQ), with a very broad national affordable-housing and military-housing footprint.",
+    "secondaryRegion": "National — Michaels' military housing, student housing, and affordable housing portfolios span dozens of states coast to coast.",
+    "stakeholders": [
+      {
+        "name": "Michael J. Levitt",
+        "title": "Founder & Chairman",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "John J. O'Donnell",
+        "title": "Chief Executive Officer",
+        "tier": "1",
+        "loc": "Camden, NJ"
+      },
+      {
+        "name": "Genevieve (Gen) Bauer",
+        "title": "EVP, Management Operations (assumed leadership of property management, March 2026)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Milton Pratt Jr.",
+        "title": "Executive Vice President, Development",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jonathan Lubonski",
+        "title": "EVP, Development (affordable housing, nationwide)",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Raoul Amescua",
+        "title": "EVP, Development",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Mark Biancucci",
+        "title": "Deputy Chief Financial Officer",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from The Michaels Organization's public leadership page and press releases, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "EVP Raoul Amescua was announced as a speaker at the Student & Workforce Housing Development Conference & Expo (Los Angeles); EVP Gen Bauer participated in a Women in Multifamily Operations roundtable discussion.",
+    "conferencesHost": "No evidence found of Michaels hosting its own branded public industry conference; the company does run an in-house webinar series (e.g., \"Health Care Workforce Housing: Strategies and Solutions,\" Feb. 2025).",
+    "docxFile": "The_Michaels_Organization.docx"
+  },
+  {
+    "slug": "Harbor_Group_International_LLC",
+    "name": "Harbor Group International, LLC",
+    "subtitle": "Global Real Estate Investment & Management Firm — Norfolk, VA",
+    "ownerRank": 15,
+    "unitsOwned": 64846,
+    "mgrRank": 29,
+    "unitsManaged": 62511,
+    "ceo": "Jordan Slone",
+    "hq": "Norfolk, VA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager and owner-operator — HGI is a global real estate investment firm managing diversified portfolios (office, retail, multifamily) with roughly $21B in real estate investment properties.",
+    "primaryRegion": "Mid-Atlantic/Southeast (Virginia HQ — Norfolk), with a broad national multifamily and commercial portfolio.",
+    "secondaryRegion": "International investment activity as part of HGI's global real estate platform (40+ years of investment history, ~1,600 employees worldwide).",
+    "stakeholders": [
+      {
+        "name": "Jordan E. Slone",
+        "title": "Chairman & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Norfolk, VA"
+      },
+      {
+        "name": "Carla R. Stoner",
+        "title": "Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Michael Belka",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Robert S. Friedman",
+        "title": "Managing Director & President",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jeremy Voigtmann",
+        "title": "Managing Director, Construction & Commercial Management",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Karen Schrah",
+        "title": "SVP, Multifamily",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Harbor Group's public website and The Org, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 20 NMHC owner/manager, standard NMHC Annual Meeting/OPTECH attendance is likely.",
+    "conferencesHost": "No evidence found of Harbor Group hosting its own branded public industry conference.",
+    "docxFile": "Harbor_Group_International_LLC.docx"
+  },
+  {
+    "slug": "Essex_Property_Trust",
+    "name": "Essex Property Trust",
+    "subtitle": "Publicly Traded REIT — San Mateo, CA",
+    "ownerRank": 15,
+    "unitsOwned": 62994,
+    "mgrRank": 27,
+    "unitsManaged": 62994,
+    "ceo": "Angela Kleiman",
+    "hq": "San Mateo, CA",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: ESS). Essex is a REIT.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator (public REIT).",
+    "primaryRegion": "West Coast — Northern and Southern California, and the Seattle metro area (historic Essex concentration).",
+    "secondaryRegion": "No significant reported expansion regions beyond its core West Coast markets — Essex remains one of the more geographically concentrated large public multifamily REITs.",
+    "stakeholders": [
+      {
+        "name": "Angela Kleiman",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "San Mateo, CA"
+      },
+      {
+        "name": "Michael J. Schall",
+        "title": "Former President & CEO (2011–2022); prior EVP/COO and CFO",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Michael T. Dance",
+        "title": "Executive Vice President & Chief Financial Officer (per historical SEC filings)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Essex's public investor filings, not the Contacts-tab spreadsheet. Angela Kleiman succeeded Michael Schall as CEO (Schall's tenure and background are included for continuity/context).",
+    "conferencesSpeak": "As a public REIT, Essex executives regularly participate in NAREIT investor conferences and quarterly earnings calls; former CEO Michael Schall was a NAREIT and NMHC member and sat on the Pebblebrook Hotel Trust board.",
+    "conferencesHost": "No evidence found of Essex hosting its own branded public industry conference.",
+    "docxFile": "Essex_Property_Trust.docx"
+  },
+  {
+    "slug": "UDR_Inc",
+    "name": "UDR, Inc.",
+    "subtitle": "Publicly Traded REIT — Highlands Ranch, CO",
+    "ownerRank": 16,
+    "unitsOwned": 60535,
+    "mgrRank": 30,
+    "unitsManaged": 60535,
+    "ceo": "Tom Toomey",
+    "hq": "Highlands Ranch, CO",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: UDR). UDR is an S&P 500 REIT with a 53-year operating history (founded 1972 as United Dominion Realty Trust).",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator (public REIT).",
+    "primaryRegion": "Diversified across ~21 U.S. markets nationally, with a historical base in Highlands Ranch, CO (Denver metro).",
+    "secondaryRegion": "No single concentrated secondary region reported — UDR's stated strategy emphasizes geographic diversification across high-growth urban and suburban U.S. markets.",
+    "stakeholders": [
+      {
+        "name": "Thomas W. Toomey",
+        "title": "Chairman & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Highlands Ranch, CO"
+      },
+      {
+        "name": "Joseph D. Fisher",
+        "title": "Chief Investment Officer (also previously President & CFO; roles evolved Jan. 2025)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Michael L. Lacy",
+        "title": "President / Chief Operating Officer (promoted Jan. 2025)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Emily M. Day",
+        "title": "Chief Operating Officer (per most recent leadership listing)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "James D. Klingbeil",
+        "title": "Chief Financial Officer",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "UDR's executive titles shifted in a January 2025 leadership transition; sources show some overlap/ambiguity between Lacy's and Day's COO titles, likely reflecting the timing of the transition. Sourced from public filings and press (GuruFocus, Grokipedia), not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As a public REIT, UDR executives regularly present at NAREIT investor conferences and quarterly earnings calls.",
+    "conferencesHost": "No evidence found of UDR hosting its own branded public industry conference.",
+    "docxFile": "UDR_Inc.docx"
+  },
+  {
+    "slug": "Bridge_Investment_Group",
+    "name": "Bridge Investment Group",
+    "subtitle": "Publicly Traded Alternative Investment Manager — Sandy, UT",
+    "ownerRank": 17,
+    "unitsOwned": 59451,
+    "mgrRank": 26,
+    "unitsManaged": 64652,
+    "ceo": "Matt DeGraw",
+    "hq": "Sandy, UT",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: BRDG). Bridge Investment Group Holdings Inc. is a public alternative-investment manager (IPO'd 2021).",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager (real estate private-equity platform with an in-house property-management arm).",
+    "primaryRegion": "Mountain West (Utah HQ — Sandy/Salt Lake City area), with a broad national multifamily investment footprint typical of an institutional fund manager.",
+    "secondaryRegion": "National diversified U.S. markets across Bridge's multiple real estate fund strategies (multifamily, office, seniors housing, workforce/affordable, etc.).",
+    "stakeholders": [
+      {
+        "name": "Robb Chapin",
+        "title": "Partner & Chief Executive Officer, Real Estate",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Michael Sodo",
+        "title": "Partner & Chief Executive Officer, Lending",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Katie Elsnab",
+        "title": "Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from public profiles (ZoomInfo) and SEC/earnings-call materials, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As a publicly traded alternative asset manager, Bridge executives participate in quarterly earnings calls and investor conferences typical of a NYSE-listed asset manager, in addition to NMHC events given its Top 20 NMHC ranking.",
+    "conferencesHost": "No evidence found of Bridge hosting its own branded public industry conference.",
+    "docxFile": "Bridge_Investment_Group.docx"
+  },
+  {
+    "slug": "Camden_Property_Trust",
+    "name": "Camden Property Trust",
+    "subtitle": "Publicly Traded REIT — Houston, TX",
+    "ownerRank": 18,
+    "unitsOwned": 58759,
+    "mgrRank": 32,
+    "unitsManaged": 58759,
+    "ceo": "Richard J. Campo",
+    "hq": "Houston, TX",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: CPT). Camden is a REIT.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator (public REIT).",
+    "primaryRegion": "Sun Belt — Texas (Houston HQ), with a historically strong presence across the broader Sun Belt.",
+    "secondaryRegion": "Additional Sun Belt and Southeast growth markets typical of a large public multifamily REIT (consistent with Camden's public commentary on supply/demand dynamics in its markets).",
+    "stakeholders": [
+      {
+        "name": "Richard J. (Ric) Campo",
+        "title": "Chairman of the Board & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Houston, TX"
+      },
+      {
+        "name": "D. Keith Oden",
+        "title": "Executive Vice Chairman",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Kim Callahan",
+        "title": "Senior Vice President, Investor Relations",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Camden's public leadership listings (Craft.co, The Org), not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As a public REIT, Camden executives discuss market conditions on quarterly earnings calls (e.g., commentary on concessions and Sun Belt supply, covered by CoStar) and present at NAREIT investor conferences.",
+    "conferencesHost": "No evidence found of Camden hosting its own branded public industry conference.",
+    "docxFile": "Camden_Property_Trust.docx"
+  },
+  {
+    "slug": "GID",
+    "name": "GID",
+    "subtitle": "Privately Held Real Estate Investment & Development Firm — Boston, MA / Atlanta, GA",
+    "ownerRank": 19,
+    "unitsOwned": 57855,
+    "mgrRank": 37,
+    "unitsManaged": 49486,
+    "ceo": "Gregory Bates",
+    "hq": "Atlanta, GA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-developer-investor (operates its own investment-advisory arm, GID Investment Advisors, alongside its Windsor property-management brand).",
+    "primaryRegion": "Headquartered with dual hubs in Boston, MA and Atlanta, GA per NMHC data, with a nationally diversified institutional multifamily portfolio under the Windsor brand.",
+    "secondaryRegion": "National footprint typical of an institutional real estate investment manager; specific regional weighting beyond HQ cities was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Gregory Bates",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      }
+    ],
+    "stakeholderNote": "GID's public executive-team disclosure is limited beyond its CEO; sourced from GID's leadership page (gid.com) and NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 20 NMHC owner, standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of GID hosting its own branded public industry conference.",
+    "docxFile": "GID.docx"
+  },
+  {
+    "slug": "JPMorgan",
+    "name": "JPMorgan",
+    "subtitle": "Institutional Real Estate Investor — New York, NY",
+    "ownerRank": 20,
+    "unitsOwned": 51345,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Jamie Dimon",
+    "hq": "New York, NY",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: JPM). JPMorgan Chase & Co. is a public global financial institution; its real estate investing is conducted through JPMorgan Asset Management's Real Estate Americas platform.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investor (bank/asset-manager real estate platform, not a dedicated real estate operating company).",
+    "primaryRegion": "National — institutional real estate investment platforms of this kind are typically diversified across major U.S. metros rather than one region.",
+    "secondaryRegion": "Global reach via JPMorgan's broader asset management platform, though the NMHC-tracked multifamily units are U.S.-only by definition.",
+    "stakeholders": [
+      {
+        "name": "Chris Tredway",
+        "title": "Managing Director, Head of Real Estate Americas, J.P. Morgan Asset Management",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "JPMorgan's multifamily ownership sits within a very large bank; individual real estate executives are not broadly publicized the way a dedicated real estate company's leadership would be. Sourced from J.P. Morgan Real Estate Income Trust's public leadership page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As a top-tier global bank, JPMorgan participates broadly in institutional real estate and capital markets conferences (e.g., PREA, NAREIT-adjacent forums); no specific named 2026 multifamily conference appearance was confirmed in public sources.",
+    "conferencesHost": "JPMorgan hosts its own large-scale institutional investor conferences (e.g., global real estate/capital markets days) as part of its broader Asset & Wealth Management business, though these are not multifamily-specific public conferences.",
+    "docxFile": "JPMorgan.docx"
+  },
+  {
+    "slug": "Fairfield_Residential",
+    "name": "Fairfield Residential",
+    "subtitle": "National Multifamily Developer, Owner & Investment Manager — San Diego, CA",
+    "ownerRank": 21,
+    "unitsOwned": 50764,
+    "mgrRank": 42,
+    "unitsManaged": 43647,
+    "ceo": "Richard Boynton",
+    "hq": "San Diego, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund",
+      "Developer"
+    ],
+    "classification": "PE / investment fund manager and developer — Fairfield runs institutional investment vehicles (e.g., the Fairfield Creek Core Multifamily Fund) alongside its development, acquisition, and property-management businesses.",
+    "primaryRegion": "West Coast (San Diego, CA HQ), with a stated national platform.",
+    "secondaryRegion": "National footprint across major U.S. metros, consistent with Fairfield's positioning as a \"National Multifamily\" investment platform.",
+    "stakeholders": [
+      {
+        "name": "Richard Boynton",
+        "title": "Chief Executive Officer",
+        "tier": "1",
+        "loc": "San Diego, CA"
+      }
+    ],
+    "stakeholderNote": "Fairfield's public leadership page lists additional executives (heads of Development, Acquisitions, Asset Management, and Capital Markets) but several bios on the page did not include clear surnames in the retrieved text, so only the CEO is listed here with confidence. Sourced from fairfieldresidential.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Fairfield executives are members of the Urban Land Institute and National Multifamily Housing Council per company bios; standard NMHC Annual Meeting participation is likely given Fairfield's Top 25 NMHC ranking.",
+    "conferencesHost": "No evidence found of Fairfield hosting its own branded public industry conference.",
+    "docxFile": "Fairfield_Residential.docx"
+  },
+  {
+    "slug": "Balfour_Beatty_Communities",
+    "name": "Balfour Beatty Communities",
+    "subtitle": "Military & Multifamily Housing Developer/Manager — Malvern, PA",
+    "ownerRank": 22,
+    "unitsOwned": 47341,
+    "mgrRank": 38,
+    "unitsManaged": 47045,
+    "ceo": "Gavin Russell",
+    "hq": "Malvern, PA",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Balfour Beatty Communities is a subsidiary of Balfour Beatty plc, a publicly traded company (London Stock Exchange: BBY) — so while the U.S. communities business isn't separately listed, its parent is public.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer/owner-operator with a strong niche in privatized military housing (DoD Military Housing Privatization Initiative), alongside multifamily and student housing.",
+    "primaryRegion": "National — Balfour Beatty Communities' military housing portfolio spans DoD installations across the country; corporate HQ is in Malvern, PA.",
+    "secondaryRegion": "Conventional multifamily and student housing markets nationally, layered on top of its military-housing base.",
+    "stakeholders": [
+      {
+        "name": "Gavin Russell",
+        "title": "President (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Malvern, PA"
+      },
+      {
+        "name": "Leslie Cohn",
+        "title": "Executive Vice President & General Counsel",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Lisa Dailey",
+        "title": "SVP, Business Development & Multifamily Acquisitions",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Michael Duffey",
+        "title": "SVP, Multifamily & Student Housing Operations",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Balfour Beatty Communities' public leadership page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; the company was separately recognized as an NMHC Top 50 Owner and Manager (press release).",
+    "conferencesHost": "No evidence found of Balfour Beatty Communities hosting its own branded public industry conference.",
+    "docxFile": "Balfour_Beatty_Communities.docx"
+  },
+  {
+    "slug": "TruAmerica_Multifamily",
+    "name": "TruAmerica Multifamily",
+    "subtitle": "National Vertically Integrated Multifamily Investment Firm — Los Angeles, CA",
+    "ownerRank": 23,
+    "unitsOwned": 42844,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Robert E. Hart",
+    "hq": "Los Angeles, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded 2013.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager (institutional-caliber multifamily investment firm) and owner-operator.",
+    "primaryRegion": "West and Southwest — Southern California (LA HQ), Las Vegas, Phoenix, and the Desert region (nearly 12,000 units across Las Vegas/Phoenix alone).",
+    "secondaryRegion": "Mountain region (Colorado, New Mexico — Colorado Springs and Albuquerque markets, ~5,000 units) and Northern California, per 2025 leadership realignment.",
+    "stakeholders": [
+      {
+        "name": "Robert E. Hart",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Los Angeles, CA"
+      },
+      {
+        "name": "Mark Enfield",
+        "title": "Chief Administrative Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Tim Siegman",
+        "title": "Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Brandy Hildebrand",
+        "title": "Senior Director, Asset Management (Pacific NW & Mountain region)",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Erica Joseph",
+        "title": "Regional leadership, Las Vegas & Phoenix",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from TruAmerica's public leadership page and Multifamily Dive coverage of 2025 leadership promotions, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 25 NMHC owner, standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of TruAmerica hosting its own branded public industry conference.",
+    "docxFile": "TruAmerica_Multifamily.docx"
+  },
+  {
+    "slug": "Invesco_Real_Estate",
+    "name": "Invesco Real Estate",
+    "subtitle": "Institutional Real Estate Investment Manager — Dallas, TX",
+    "ownerRank": 24,
+    "unitsOwned": 38267,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Scott Dennis",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Invesco Real Estate's parent, Invesco Ltd., is publicly traded (NYSE: IVZ) — a global asset manager. Invesco Real Estate itself is not separately listed.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager (real estate arm of a public global asset manager); also manages a public non-listed REIT (Invesco Real Estate Income Trust) and a publicly traded mortgage REIT (Invesco Commercial Real Estate Finance Trust).",
+    "primaryRegion": "National — diversified institutional multifamily investment across major U.S. metros; corporate real estate HQ in Dallas, TX (per NMHC).",
+    "secondaryRegion": "Global — Invesco Real Estate also invests across Europe and Asia as part of Invesco's broader global real estate platform.",
+    "stakeholders": [
+      {
+        "name": "R. Scott Dennis",
+        "title": "Chief Executive Officer, Invesco Real Estate & Invesco Private Markets",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Hubert (Bert) J. Crouch",
+        "title": "CEO, Invesco Commercial Real Estate Finance Trust; Head of North America, Invesco Real Estate",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from SEC filings (Invesco Commercial Real Estate Finance Trust registration statements), not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As part of a public global asset manager, Invesco Real Estate executives participate in institutional investor conferences (PREA and similar) and Invesco's own investor-relations events/earnings calls.",
+    "conferencesHost": "No evidence found of Invesco Real Estate hosting its own branded public multifamily conference.",
+    "docxFile": "Invesco_Real_Estate.docx"
+  },
+  {
+    "slug": "Berkshire_Residential_Investments",
+    "name": "Berkshire Residential Investments",
+    "subtitle": "Vertically Integrated Institutional Investment Manager — Boston, MA",
+    "ownerRank": 26,
+    "unitsOwned": 37084,
+    "mgrRank": 47,
+    "unitsManaged": 40493,
+    "ceo": "David Olney",
+    "hq": "Boston, MA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager and property manager (vertically integrated; over $8.7B+ in real estate AUM, 50+ years of history).",
+    "primaryRegion": "Northeast (Boston, MA HQ), with a national institutional U.S. rental-housing investment mandate.",
+    "secondaryRegion": "National — Berkshire's institutional investment strategy is diversified across major U.S. metros rather than concentrated in one region.",
+    "stakeholders": [
+      {
+        "name": "David Olney",
+        "title": "Chief Executive Officer & Partner",
+        "tier": "1",
+        "loc": "Boston, MA"
+      },
+      {
+        "name": "Ravi Ragnauth",
+        "title": "Chief Financial Officer & Partner",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Ronald Blankenship",
+        "title": "Chairman of the Board",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Joseph Azrack",
+        "title": "Board Member (Principal Owner, Azrack & Company; founder of Apollo Global Real Estate)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Heather Boujoulian",
+        "title": "Managing Director & CIO of Development & Construction Investments",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Berkshire's public leadership page and BusinessWire press release, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "CEO David Olney serves on the National Multifamily Housing Council's executive board. Heather Boujoulian spoke on a panel at the 2026 NMHC Apartment Strategies Conference in Las Vegas (Jan. 27, 2026).",
+    "conferencesHost": "No evidence found of Berkshire hosting its own branded public industry conference.",
+    "docxFile": "Berkshire_Residential_Investments.docx"
+  },
+  {
+    "slug": "Liberty_Military_Housing",
+    "name": "Liberty Military Housing",
+    "subtitle": "Privatized Military Housing Developer & Manager — Newport Beach, CA",
+    "ownerRank": 28,
+    "unitsOwned": 36012,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Philip J. Rizzo",
+    "hq": "Huntington Beach, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held; operates with an employee-owner structure (company materials reference \"Employee-Owner Representatives\" in its governance).",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer/owner-operator specializing in privatized military family housing under the U.S. Department of Defense's Military Housing Privatization Initiative (MHPI) — a distinct niche from conventional market-rate multifamily.",
+    "primaryRegion": "Southwest/West Coast military markets (Southern California Navy/Marine installations — company HQ Newport Beach/Huntington Beach, CA).",
+    "secondaryRegion": "National — Liberty (formerly Lincoln Military Housing, est. 2001) manages installations across multiple U.S. regions, including a Mid-Atlantic region led by a dedicated Regional VP.",
+    "stakeholders": [
+      {
+        "name": "Philip J. Rizzo",
+        "title": "Chief Executive Officer",
+        "tier": "1",
+        "loc": "Newport Beach, CA"
+      },
+      {
+        "name": "Gail Miller",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Kevin Clarke",
+        "title": "SVP, Construction & Environmental Services",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Paris Cousin",
+        "title": "Regional Vice President, Mid-Atlantic Region",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Liberty Military Housing's public team page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; military-housing-specific industry forums (rather than general NMHC events) are the more likely venue given Liberty's specialized niche.",
+    "conferencesHost": "No evidence found of Liberty Military Housing hosting its own branded public industry conference.",
+    "docxFile": "Liberty_Military_Housing.docx"
+  },
+  {
+    "slug": "Independence_Realty_Trust",
+    "name": "Independence Realty Trust",
+    "subtitle": "Publicly Traded REIT — Philadelphia, PA",
+    "ownerRank": 29,
+    "unitsOwned": 34421,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Scott Schaeffer",
+    "hq": "Philadelphia, PA",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: IRT). Independence Realty Trust is a REIT.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator (public REIT), strategically focused on \"non-gateway\" mid-size metros rather than the largest coastal markets.",
+    "primaryRegion": "Non-gateway Sun Belt and Southeast/Midwest metros — historically including Atlanta, Louisville, Memphis, and Raleigh.",
+    "secondaryRegion": "Additional amenity-rich submarkets nationally selected for strong school districts, retail, and employment access, consistent with IRT's stated investment strategy.",
+    "stakeholders": [
+      {
+        "name": "Scott Schaeffer",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Philadelphia, PA"
+      }
+    ],
+    "stakeholderNote": "Sourced from SEC 8-K filings and NMHC data, not the Contacts-tab spreadsheet — IRT's broader executive bench was not independently confirmed in the sources retrieved.",
+    "conferencesSpeak": "As a public REIT, Independence Realty Trust executives are expected to participate in NAREIT investor conferences and quarterly earnings calls.",
+    "conferencesHost": "No evidence found of Independence Realty Trust hosting its own branded public industry conference.",
+    "docxFile": "Independence_Realty_Trust.docx"
+  },
+  {
+    "slug": "Knightvest_Capital",
+    "name": "Knightvest Capital",
+    "subtitle": "Vertically Integrated Multifamily Investment Firm — Dallas, TX",
+    "ownerRank": 30,
+    "unitsOwned": 33603,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "David Moore",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager — Knightvest raises discretionary investment funds (e.g., its \"Fund II\") to acquire and reposition multifamily assets, alongside in-house renovation/design and operations teams.",
+    "primaryRegion": "Texas (Dallas HQ, with a strong Dallas-Fort Worth concentration).",
+    "secondaryRegion": "Other Sun Belt growth markets: Arizona, the Carolinas, Georgia, and Florida — 8 markets total, per company materials.",
+    "stakeholders": [
+      {
+        "name": "David Moore",
+        "title": "Founder & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Madison Tappan",
+        "title": "Chief Investment Officer (appointed 2025)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Knightvest's public site and Multifamily Dive coverage, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 30 NMHC owner, standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of Knightvest hosting its own branded public industry conference.",
+    "docxFile": "Knightvest_Capital.docx"
+  },
+  {
+    "slug": "UBS_Asset_Management_Real_Estate_US",
+    "name": "UBS Asset Management, Real Estate US",
+    "subtitle": "Institutional Real Estate Investment Manager — Hartford, CT",
+    "ownerRank": 31,
+    "unitsOwned": 33460,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Matthew Johnson",
+    "hq": "Hartford, CT",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "UBS Group AG is publicly traded (NYSE/SIX: UBS), a global Swiss financial-services firm. UBS Asset Management's Real Estate & Private Markets business operates within this public parent.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager (real estate arm of a global public bank/asset manager).",
+    "primaryRegion": "National — diversified institutional U.S. multifamily investment; the NMHC-listed U.S. real estate HQ is in Hartford, CT.",
+    "secondaryRegion": "Global — UBS Asset Management's real estate platform also invests across Europe and Asia-Pacific as part of the bank's broader global footprint.",
+    "stakeholders": [
+      {
+        "name": "Matthew Johnson",
+        "title": "Head of Real Estate, Americas (per NMHC 2026 list, CEO)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "UBS's real estate leadership sits within a very large global bank; broader team disclosure is limited in public sources beyond the Americas real estate head. Sourced from UBS's public leadership pages and CoStar coverage, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As part of a major global bank/asset manager, UBS Real Estate executives participate in institutional investor conferences (PREA and similar); no specific named 2026 multifamily-conference appearance was confirmed.",
+    "conferencesHost": "No evidence found of UBS Real Estate hosting its own branded public multifamily conference, though UBS runs broader investor-relations events as part of its global asset management business.",
+    "docxFile": "UBS_Asset_Management_Real_Estate_US.docx"
+  },
+  {
+    "slug": "MLG_Capital",
+    "name": "MLG Capital",
+    "subtitle": "Private Real Estate Investment Fund Manager — Brookfield, WI",
+    "ownerRank": 32,
+    "unitsOwned": 33145,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Timothy Wallen",
+    "hq": "Brookfield, WI",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager — MLG raises private real estate investment funds (e.g., its \"Private Real Estate Fund\" and \"Legacy Fund\" 1031-exchange vehicle) targeting diversified multi-asset, multi-state, multi-manager investments, primarily for high-net-worth and institutional investors.",
+    "primaryRegion": "Midwest (Wisconsin HQ — Brookfield), with a stated multi-state diversified investment approach.",
+    "secondaryRegion": "Diversified across multiple U.S. states and asset types (multifamily, industrial, retail, office) rather than one concentrated secondary region, consistent with MLG's fund-of-investments model.",
+    "stakeholders": [
+      {
+        "name": "Timothy (Tim) Wallen",
+        "title": "Chief Executive Officer (per NMHC 2026 list and company testimonials)",
+        "tier": "1",
+        "loc": "Brookfield, WI"
+      }
+    ],
+    "stakeholderNote": "MLG's public-facing team page emphasizes investor testimonials over an executive directory; sourced from mlgcapital.com and NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of MLG hosting its own branded public industry conference; the firm does produce investor-facing market-commentary content (e.g., pieces on 1031 exchanges and market cycles).",
+    "docxFile": "MLG_Capital.docx"
+  },
+  {
+    "slug": "MG_Properties",
+    "name": "MG Properties",
+    "subtitle": "Western-States Multifamily Investment Firm — San Diego, CA",
+    "ownerRank": 33,
+    "unitsOwned": 32027,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Mark Gleiberman",
+    "hq": "San Diego, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded 1992 by Mark Gleiberman.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager — MG Properties is structured as an investment firm for its investors, wealth managers, and institutional partners, alongside self-performed redevelopment and management.",
+    "primaryRegion": "Western U.S. — California (San Diego HQ), with concentrations that also include Washington, Arizona, Nevada, Colorado, Texas, and Oregon (six to seven Western states total, per company materials).",
+    "secondaryRegion": "No stated secondary region outside the Western U.S. — MG Properties deliberately concentrates in Western states, building scale (2,000–3,000+ units) before entering any new market.",
+    "stakeholders": [
+      {
+        "name": "Mark Gleiberman",
+        "title": "Founder & Chief Executive Officer",
+        "tier": "1",
+        "loc": "San Diego, CA"
+      }
+    ],
+    "stakeholderNote": "MG Properties' public leadership page is CEO-centric; sourced from mgproperties.com and CoStar, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Mark Gleiberman is a member of the National Multi-Housing Council (NMHC) Board of Directors, giving MG Properties direct visibility into NMHC's Annual Meeting and related events.",
+    "conferencesHost": "No evidence found of MG Properties hosting its own branded public industry conference.",
+    "docxFile": "MG_Properties.docx"
+  },
+  {
+    "slug": "Westdale_Real_Estate_Investment_Management",
+    "name": "Westdale Real Estate Investment & Management",
+    "subtitle": "Vertically Integrated Real Estate Investment & Management Firm — Dallas, TX",
+    "ownerRank": 35,
+    "unitsOwned": 31102,
+    "mgrRank": 50,
+    "unitsManaged": 36593,
+    "ceo": "Joseph G. Beard",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Regional / Local"
+    ],
+    "classification": "Owner-operator (vertically integrated across property management, leasing, and construction) with a diversified portfolio spanning residential, retail, and hotel assets.",
+    "primaryRegion": "South-Central (Texas HQ — Dallas).",
+    "secondaryRegion": "Diversified national footprint typical of a firm managing residential, retail, and hospitality assets alongside multifamily; specific regional weighting beyond Texas was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Joseph G. Beard",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      }
+    ],
+    "stakeholderNote": "Westdale's public executive-team disclosure is limited beyond its CEO; sourced from NMHC data and ZoomInfo/Bloomberg company profiles, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Westdale hosting its own branded public industry conference.",
+    "docxFile": "Westdale_Real_Estate_Investment_Management.docx"
+  },
+  {
+    "slug": "The_NRP_Group",
+    "name": "The NRP Group",
+    "subtitle": "Vertically Integrated Multifamily Developer, Builder & Manager — Cleveland, OH",
+    "ownerRank": 36,
+    "unitsOwned": 30917,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "J. David Heller",
+    "hq": "Cleveland, OH",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer (vertically integrated developer, owner, builder, and manager), spanning market-rate, affordable, mixed-income, and senior housing.",
+    "primaryRegion": "Midwest (Ohio HQ — Cleveland).",
+    "secondaryRegion": "National — NRP operates from 15+ regional offices around the country, with recent expansion emphasis on Florida (new VP of Development hired for the state in 2026).",
+    "stakeholders": [
+      {
+        "name": "J. David Heller",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Cleveland, OH"
+      },
+      {
+        "name": "Nick Walsh",
+        "title": "Vice President of Development (2026 D CEO Commercial Real Estate Award winner)",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Taylor Lindsley",
+        "title": "Vice President of Development, Florida",
+        "tier": "2",
+        "loc": "Florida"
+      }
+    ],
+    "stakeholderNote": "Sourced from NRP Group's public site and LinkedIn, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; NRP's #2 NMHC Top Builders ranking suggests strong NMHC Annual Meeting/Apartment Strategies Conference visibility.",
+    "conferencesHost": "No evidence found of NRP hosting its own branded public industry conference; it has helped fund a Center for Property Management at Cleveland State University (an academic partnership, not a conference).",
+    "docxFile": "The_NRP_Group.docx"
+  },
+  {
+    "slug": "BH_Equities",
+    "name": "BH Equities",
+    "subtitle": "Owner & Third-Party Manager — Des Moines, IA",
+    "ownerRank": 37,
+    "unitsOwned": 30359,
+    "mgrRank": 13,
+    "unitsManaged": 94087,
+    "ceo": "Joanna Zabriskie",
+    "hq": "Des Moines, IA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Dual-role company: owner/investor (BH Equities) and third-party property manager (BH Management Services) under shared leadership — spanning both the owner and third-party-manager categories.",
+    "primaryRegion": "Midwest (Iowa HQ — Des Moines), with a broad national management footprint typical of a Top 15 NMHC manager.",
+    "secondaryRegion": "National — specific regional concentration beyond the Iowa HQ was not independently confirmed in public sources retrieved.",
+    "stakeholders": [
+      {
+        "name": "Joanna Zabriskie",
+        "title": "Chief Executive Officer (per NMHC 2026 list, both entities)",
+        "tier": "1",
+        "loc": "Des Moines, IA"
+      }
+    ],
+    "stakeholderNote": "Sourced from NMHC data; BH's broader executive bench was not independently confirmed in the sources retrieved, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 15 NMHC manager, standard NMHC Annual Meeting/OPTECH attendance is likely.",
+    "conferencesHost": "No evidence found of BH hosting its own branded public industry conference.",
+    "docxFile": "BH_Equities.docx"
+  },
+  {
+    "slug": "The_Richman_Group_Affordable_Housing_Corporation",
+    "name": "The Richman Group Affordable Housing Corporation",
+    "subtitle": "Affordable Housing Syndicator & Developer — Greenwich, CT",
+    "ownerRank": 38,
+    "unitsOwned": 30242,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Richard P. Richman",
+    "hq": "Greenwich, CT",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Syndicator",
+      "Developer"
+    ],
+    "classification": "Syndicator (Low-Income Housing Tax Credit / affordable-housing syndicator) and developer — a genuine syndicator in the technical NMHC sense, distinct from most other companies on this list.",
+    "primaryRegion": "Northeast (Connecticut HQ — Greenwich), with a national affordable-housing tax-credit investment mandate typical of a major LIHTC syndicator.",
+    "secondaryRegion": "National — syndicators by definition aggregate tax-credit investments across many states/markets rather than concentrating regionally.",
+    "stakeholders": [
+      {
+        "name": "Richard P. Richman",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Greenwich, CT"
+      }
+    ],
+    "stakeholderNote": "The Richman Group's public leadership page lists additional senior executives (e.g., President of Richman Real Estate Investment Inc., President of Development) but full names were not clearly captured in the retrieved text; sourced from therichmangroup.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a major LIHTC syndicator, Richman is likely active in affordable-housing-specific forums (e.g., Affordable Housing Investors Council, ACTION Campaign) in addition to NMHC's Top Syndicators recognition.",
+    "conferencesHost": "No evidence found of Richman hosting its own branded public industry conference.",
+    "docxFile": "The_Richman_Group_Affordable_Housing_Corporation.docx"
+  },
+  {
+    "slug": "Mill_Creek_Residential",
+    "name": "Mill Creek Residential",
+    "subtitle": "National Multifamily Developer & Operator — Boca Raton, FL",
+    "ownerRank": 39,
+    "unitsOwned": 30198,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "William MacDonald",
+    "hq": "Boca Raton, FL",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer (also a significant owner-operator).",
+    "primaryRegion": "Southeast/Florida (HQ Boca Raton), with a stated national development platform.",
+    "secondaryRegion": "National — Mill Creek develops and operates communities across major U.S. metros as one of the country's most active multifamily developers.",
+    "stakeholders": [
+      {
+        "name": "William C. (Bill) MacDonald",
+        "title": "Chief Executive Officer, President & Founding Partner",
+        "tier": "1",
+        "loc": "Boca Raton, FL"
+      }
+    ],
+    "stakeholderNote": "In 2022, Mill Creek's Executive Chairman Charles Brindell retired, with CEO Bill MacDonald continuing to lead the company. Sourced from CBInsights and NAAHQ Movers & Shakers coverage, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 25 NMHC owner and major developer, standard NMHC Annual Meeting/Apartment Strategies Conference attendance is likely.",
+    "conferencesHost": "No evidence found of Mill Creek hosting its own branded public industry conference.",
+    "docxFile": "Mill_Creek_Residential.docx"
+  },
+  {
+    "slug": "Heitman",
+    "name": "Heitman",
+    "subtitle": "Global Institutional Real Estate Investment Manager — Chicago, IL",
+    "ownerRank": 40,
+    "unitsOwned": 29044,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Maury Tognarelli",
+    "hq": "Chicago, IL",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held (an independent, employee-owned global real estate investment management firm, per its long-standing market positioning).",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager.",
+    "primaryRegion": "National — diversified institutional multifamily investment across major U.S. metros; corporate HQ in Chicago, IL.",
+    "secondaryRegion": "Global — Heitman is a long-established global real estate investment manager with platforms across Europe and Asia-Pacific in addition to the Americas.",
+    "stakeholders": [
+      {
+        "name": "Maury Tognarelli",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      }
+    ],
+    "stakeholderNote": "Heitman's broader executive bench was not independently confirmed in the sources retrieved; sourced from NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "As a major global institutional manager, Heitman executives are typically active at PREA and similar institutional real estate investor forums; no specific named 2026 appearance was confirmed.",
+    "conferencesHost": "No evidence found of Heitman hosting its own branded public multifamily conference; the firm does publish institutional research/market outlook content for clients.",
+    "docxFile": "Heitman.docx"
+  },
+  {
+    "slug": "Waterton",
+    "name": "Waterton",
+    "subtitle": "Institutional Real Estate Investor & Operator — Chicago, IL",
+    "ownerRank": 41,
+    "unitsOwned": 28729,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "David Schwartz",
+    "hq": "Chicago, IL",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager and owner-operator — Waterton is a vertically integrated real estate investor with in-house asset management and operations (a multifamily/hospitality investment platform).",
+    "primaryRegion": "National — Waterton's leadership includes executives previously responsible for portfolios spanning dozens of markets (e.g., a COO who oversaw 40,000+ units across 35 markets before joining); HQ Chicago, IL.",
+    "secondaryRegion": "No single concentrated secondary region confirmed — Waterton's national multifamily operations team suggests a broad U.S. footprint.",
+    "stakeholders": [
+      {
+        "name": "David Schwartz",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      }
+    ],
+    "stakeholderNote": "Waterton's public leadership page includes additional named operations and investment executives, but full first names for several bios were not clearly captured in the retrieved text; sourced from waterton.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Waterton hosting its own branded public industry conference.",
+    "docxFile": "Waterton.docx"
+  },
+  {
+    "slug": "JRK_Property_Holdings",
+    "name": "JRK Property Holdings",
+    "subtitle": "Privately Held Real Estate Investment & Holding Company — Los Angeles, CA",
+    "ownerRank": 42,
+    "unitsOwned": 28638,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Bobby Lee & Danny Lippman",
+    "hq": "Los Angeles, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded 1991 by Jim Lippman, Robert Rooney, and Keith Holmes.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager — JRK launched its first discretionary investment fund (JRK Birchmont) in 2006 and continues to invest via commingled funds, alongside direct ownership and hands-on property/hotel management (JRK Residential Group, JRK Hotel Group).",
+    "primaryRegion": "West Coast (Los Angeles HQ), with a national portfolio spanning 30 states.",
+    "secondaryRegion": "National — JRK's $15B+ portfolio spans multifamily and hotel assets across 30 states, including a dedicated East Coast operations team.",
+    "stakeholders": [
+      {
+        "name": "Robert (Bobby) Lee",
+        "title": "Chief Executive Officer (co-CEO per NMHC 2026 list, alongside Danny Lippman)",
+        "tier": "1",
+        "loc": "Los Angeles, CA"
+      },
+      {
+        "name": "Danny Lippman",
+        "title": "President / Co-CEO (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "James (Jim) M. Lippman",
+        "title": "Founder & Non-Executive Chairman",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Matthew Lippman",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jay Schulman",
+        "title": "Chief Financial Officer",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Lauretta Collins",
+        "title": "Executive Vice President",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Chris Murray",
+        "title": "SVP, Head of East Coast Operations",
+        "tier": "2",
+        "loc": "East Coast"
+      }
+    ],
+    "stakeholderNote": "Sourced from JRK's public site, Wikipedia, and Comparably, not the Contacts-tab spreadsheet. NMHC's 2026 list names both \"Bobby Lee & Danny Lippman\" as CEO, suggesting a co-leadership structure.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of JRK hosting its own branded public industry conference.",
+    "docxFile": "JRK_Property_Holdings.docx"
+  },
+  {
+    "slug": "Trammell_Crow_Residential",
+    "name": "Trammell Crow Residential",
+    "subtitle": "National Multifamily Developer — Dallas, TX",
+    "ownerRank": 43,
+    "unitsOwned": 28154,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Ken Valach",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Trammell Crow Residential (TCR) is the multifamily development platform of Crow Holdings, a privately owned real estate investment and development firm with ~$34B AUM and nearly 80 years of history.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer.",
+    "primaryRegion": "Texas/South-Central (Dallas HQ), with a stated local presence in 16 key U.S. markets.",
+    "secondaryRegion": "National expansion markets, including newly opened offices in Phoenix, AZ and Nashville, TN (announced Jan. 2026), reflecting continued Sun Belt growth.",
+    "stakeholders": [
+      {
+        "name": "Ken Valach",
+        "title": "Chief Executive Officer (since 2009)",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Harlan Crow",
+        "title": "Chairman & CEO, Crow Holdings (parent company)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Tom Lewis",
+        "title": "Managing Director, Phoenix (new office, 2026)",
+        "tier": "2",
+        "loc": "Phoenix, AZ"
+      },
+      {
+        "name": "Peter Davis",
+        "title": "Managing Director, Nashville (new office, 2026)",
+        "tier": "2",
+        "loc": "Nashville, TN"
+      }
+    ],
+    "stakeholderNote": "Sourced from Crow Holdings' public team pages and press releases, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 50 NMHC owner and major developer, standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of Trammell Crow Residential hosting its own branded public industry conference; parent Crow Holdings publishes a quarterly \"Private Real Estate Performance\" research report.",
+    "docxFile": "Trammell_Crow_Residential.docx"
+  },
+  {
+    "slug": "Northland",
+    "name": "Northland",
+    "subtitle": "Diversified Real Estate Investment & Development Company — Newton, MA",
+    "ownerRank": 44,
+    "unitsOwned": 27912,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Matthew Gottesdiener",
+    "hq": "Newton, MA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager and developer — Northland grew via a 1991-founded predecessor (Essex Partners) and a $1B reverse merger, now managing ~$8B in assets across multifamily and mixed-use.",
+    "primaryRegion": "Northeast (Massachusetts HQ — Newton).",
+    "secondaryRegion": "National — Northland's portfolio has diversified from a garden-style suburban housing base into mixed-use assets across multiple U.S. regions.",
+    "stakeholders": [
+      {
+        "name": "Matthew Gottesdiener",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Newton, MA"
+      },
+      {
+        "name": "Lawrence Gottesdiener",
+        "title": "Chairman",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Northland's public leadership page (northland.com), not the Contacts-tab spreadsheet. Note: this is distinct from the similarly named 'Northland Properties' (a Canadian hospitality company) and 'Northland Capital.'",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; Northland has separately been recognized for its 10th NMHC Top 50 Owners ranking.",
+    "conferencesHost": "No evidence found of Northland hosting its own branded public industry conference.",
+    "docxFile": "Northland.docx"
+  },
+  {
+    "slug": "S2_Capital",
+    "name": "S2 Capital",
+    "subtitle": "Value-Add Multifamily Investment Firm — Dallas, TX",
+    "ownerRank": 45,
+    "unitsOwned": 27901,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Scott Everett",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded 2012 by Scott Everett.",
+    "tags": [
+      "PE / Investment Fund"
+    ],
+    "classification": "PE / investment fund manager — S2 Capital ('S2 Group') is structured as a real estate investment manager executing value-add multifamily acquisitions, renovations, and dispositions on behalf of investors.",
+    "primaryRegion": "Texas/South-Central (Dallas HQ), consistent with S2's Southwest-region entrepreneurial roots (Everett won the Ernst & Young Entrepreneur of the Year, Southwest region, 2018).",
+    "secondaryRegion": "National — S2 has transacted on $11B of multifamily assets totaling 50,000 units, implying a broader footprint beyond Texas alone.",
+    "stakeholders": [
+      {
+        "name": "Scott Everett",
+        "title": "Founder & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Marc Everett",
+        "title": "Chief Operating Officer, Investment Manager",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Megan Knauss",
+        "title": "Executive team member (joined 2015)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from S2 Capital's public leadership page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of S2 Capital hosting its own branded public industry conference.",
+    "docxFile": "S2_Capital.docx"
+  },
+  {
+    "slug": "Sentinel_Real_Estate_Corporation",
+    "name": "Sentinel Real Estate Corporation",
+    "subtitle": "Institutional Real Estate Investment Manager — New York, NY",
+    "ownerRank": 46,
+    "unitsOwned": 27607,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Michael Streicker",
+    "hq": "New York, NY",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Over 50 years of operating history.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional investment manager — vertically integrated, with in-house acquisitions, asset management, and property operations (including on-site management).",
+    "primaryRegion": "Northeast (New York, NY HQ), with a national institutional investment mandate.",
+    "secondaryRegion": "International — Sentinel's CEO oversees the firm's international activities in addition to its U.S. platform, per company materials.",
+    "stakeholders": [
+      {
+        "name": "Michael F. Streicker",
+        "title": "President & Chief Executive Officer",
+        "tier": "1",
+        "loc": "New York, NY"
+      },
+      {
+        "name": "Scott Arden",
+        "title": "Managing Director, North American Capital-Raising & Investor Relations",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Scott Barsky",
+        "title": "First Vice President, Capital-Raising & Investor Relations",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Sentinel's public site and BusinessWire press release, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Sentinel hosting its own branded public industry conference.",
+    "docxFile": "Sentinel_Real_Estate_Corporation.docx"
+  },
+  {
+    "slug": "Fairstead",
+    "name": "Fairstead",
+    "subtitle": "National Affordable & Sustainable Housing Developer — New York, NY",
+    "ownerRank": 47,
+    "unitsOwned": 27282,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Jeffrey Goldberg",
+    "hq": "New York, NY",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer, with a specific focus on sustainable, affordable, and workforce housing.",
+    "primaryRegion": "Northeast (New York, NY HQ), with additional offices in Maryland and South Carolina.",
+    "secondaryRegion": "Colorado and Florida offices support a national footprint of 170+ communities across 28 states, per company materials ($7.8B in assets and identified pipeline).",
+    "stakeholders": [
+      {
+        "name": "Jeffrey Goldberg",
+        "title": "Chief Executive Officer & Founding Partner",
+        "tier": "1",
+        "loc": "New York, NY"
+      },
+      {
+        "name": "Luai Abdallah",
+        "title": "Head of Property Management (promoted 2026)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Fairstead's public LinkedIn page and CBInsights, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; Fairstead is a named 2024 Impact Sponsor in affordable-housing-focused philanthropic/industry initiatives alongside peers like Bridge Investment Group and BH.",
+    "conferencesHost": "No evidence found of Fairstead hosting its own branded public industry conference.",
+    "docxFile": "Fairstead.docx"
+  },
+  {
+    "slug": "Continental_Properties_Company_Inc",
+    "name": "Continental Properties Company Inc",
+    "subtitle": "Develop-and-Hold Multifamily Developer & Owner — Milwaukee, WI",
+    "ownerRank": 49,
+    "unitsOwned": 26771,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "James Schloemer",
+    "hq": "Milwaukee, WI",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer (distinctively using a traditional \"develop-and-hold\" model rather than the merchant-builder approach common among peers — i.e., Continental keeps what it builds rather than selling).",
+    "primaryRegion": "Midwest (Wisconsin HQ — Milwaukee).",
+    "secondaryRegion": "National growth markets consistent with the company's stated strategic plan for more than 50% portfolio growth going forward, per CEO comments to Multifamily Dive.",
+    "stakeholders": [
+      {
+        "name": "James H. Schloemer",
+        "title": "Chief Executive Officer",
+        "tier": "1",
+        "loc": "Milwaukee, WI"
+      },
+      {
+        "name": "Daniel J. Minahan",
+        "title": "Leadership Team member",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Continental Properties' public leadership page (The Org) and Multifamily Dive coverage, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "CEO James Schloemer commented publicly on the company's strategy to Multifamily Dive following its 2026 NMHC Top 50 recognition; no specific named conference speaking slot was confirmed.",
+    "conferencesHost": "No evidence found of Continental Properties hosting its own branded public industry conference.",
+    "docxFile": "Continental_Properties_Company_Inc.docx"
+  },
+  {
+    "slug": "Wood_Partners",
+    "name": "Wood Partners",
+    "subtitle": "National Multifamily Developer — Atlanta, GA",
+    "ownerRank": 50,
+    "unitsOwned": 26447,
+    "mgrRank": null,
+    "unitsManaged": null,
+    "ceo": "Joe Keough",
+    "hq": "Atlanta, GA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer"
+    ],
+    "classification": "Developer.",
+    "primaryRegion": "Southeast (Georgia HQ — Atlanta), with a dedicated Florida region (led by an Executive Managing Director).",
+    "secondaryRegion": "West Region (West Coast, Colorado, and Utah), per company leadership bios, indicating a genuinely national development footprint beyond the Southeast.",
+    "stakeholders": [
+      {
+        "name": "Joseph (Joe) Keough",
+        "title": "Chairman & Chief Executive Officer",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "Emily Fagan",
+        "title": "Managing Director & Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Bryan Borland",
+        "title": "Executive Managing Director, Florida",
+        "tier": "2",
+        "loc": "Florida"
+      }
+    ],
+    "stakeholderNote": "Sourced from Wood Partners' public leadership page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a newly minted Top 50 owner/developer, standard NMHC Annual Meeting attendance is likely.",
+    "conferencesHost": "No evidence found of Wood Partners hosting its own branded public industry conference.",
+    "docxFile": "Wood_Partners.docx"
+  },
+  {
+    "slug": "Willow_Bridge_Property_Company",
+    "name": "Willow Bridge Property Company",
+    "subtitle": "National Third-Party Property Manager — Dallas, TX",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 3,
+    "unitsManaged": 244457,
+    "ceo": "Duncan Osborne",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Willow Bridge is the former residential division of Lincoln Property Company (rebranded 2023) and is now owned by Cadillac Fairview, a Canadian real estate investor (itself owned by the Ontario Teachers' Pension Plan) — sold to Cadillac Fairview in February 2023.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager (formerly Lincoln Residential); manages 180,000+ units and $3B+ in assets across 75 markets in the continental U.S.",
+    "primaryRegion": "South-Central (Dallas, TX HQ), with a national footprint across 75 markets.",
+    "secondaryRegion": "National — Willow Bridge's scale (180,000+ units, 75 markets) makes it genuinely nationwide rather than regionally concentrated.",
+    "stakeholders": [
+      {
+        "name": "Duncan Osborne",
+        "title": "Chief Executive Officer (joined 2023 from Cadillac Fairview)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jeff Courtwright",
+        "title": "President, National Development",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Willow Bridge's public leadership page and Multifamily Dive coverage of the Lincoln-to-Willow-Bridge rebrand, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "CEO Duncan Osborne is a member of the Real Estate Roundtable, the ULI Multifamily Green Council, and the Policy Advisory Board of the Harvard Joint Center for Housing Studies — all relevant industry-policy forums beyond NMHC's own events.",
+    "conferencesHost": "No evidence found of Willow Bridge hosting its own branded public industry conference.",
+    "docxFile": "Willow_Bridge_Property_Company.docx"
+  },
+  {
+    "slug": "RPM_Living",
+    "name": "RPM Living",
+    "subtitle": "National Third-Party Property Manager, Investor & Developer — Austin, TX",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 4,
+    "unitsManaged": 241479,
+    "ceo": "Jason Berkowitz",
+    "hq": "Austin, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager, with an affiliated investment/development arm (RPM Investments) that also acquires and develops multifamily assets.",
+    "primaryRegion": "Texas/South-Central (Austin HQ), with additional hub offices in Dallas, Houston, and San Antonio.",
+    "secondaryRegion": "National — 51+ markets across 28 states and 14 regional offices, including recently added hubs in Las Vegas, Nashville, and San Diego, plus Atlanta, Denver, Charleston, Chicago, Palm Beach, Phoenix, and Tampa.",
+    "stakeholders": [
+      {
+        "name": "Jason Berkowitz",
+        "title": "Chief Executive Officer, Founding & Managing Partner",
+        "tier": "1",
+        "loc": "Austin, TX"
+      },
+      {
+        "name": "Alexis Vance",
+        "title": "Chief Experience Officer (CXO)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Zach Springer",
+        "title": "Partner & Managing Director, Capital Markets",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Stephanie Johnston",
+        "title": "Division President, Operational Process",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from RPM Living's public site and LinkedIn, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "RPM hosts its own internal 'RPMOne' leadership conference (see below); as a Top 5 NMHC manager, standard NMHC Annual Meeting/OPTECH attendance is also likely.",
+    "conferencesHost": "RPM Living hosts an internal 'RPMOne' leadership conference for its own team (first held in Austin) — this is a company/employee event rather than an open industry conference.",
+    "docxFile": "RPM_Living.docx"
+  },
+  {
+    "slug": "Cushman_Wakefield",
+    "name": "Cushman & Wakefield",
+    "subtitle": "Publicly Traded Global Real Estate Services Firm — Chicago, IL",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 7,
+    "unitsManaged": 135892,
+    "ceo": "Michelle McKay",
+    "hq": "Chicago, IL",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: CWK). Cushman & Wakefield is a global commercial real estate services firm; multifamily/residential property management is one of many service lines.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager (via its Multifamily/Residential Asset Services business, built substantially on its 2020 acquisition of Dallas-based Pinnacle Property Management Services).",
+    "primaryRegion": "National — historically 50 states and Washington, D.C., with a large operations hub in Dallas, TX (inherited from the Pinnacle acquisition); global corporate HQ in Chicago, IL.",
+    "secondaryRegion": "Global — as one of the largest global commercial real estate services firms, C&W's broader platform spans international markets, though its NMHC-tracked multifamily units are U.S.-based.",
+    "stakeholders": [
+      {
+        "name": "Michelle McKay",
+        "title": "Chief Executive Officer, Cushman & Wakefield (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Chicago, IL"
+      },
+      {
+        "name": "Sherry Freitas",
+        "title": "President, Asset Services Multifamily",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Woody Stone",
+        "title": "President, U.S. Multifamily Asset Services (succeeded Rick Graf)",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Joey Verrant",
+        "title": "Chief Operating Officer, Asset Services Multifamily (hired Jan. 2026)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Cushman & Wakefield's public press releases and CoStar coverage, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "C&W is a named leading company on Multi-Housing News' 2026 Top Brokerage Firms and Top Multifamily Finance Firms rankings in addition to its property-management ranking, suggesting broad multifamily-industry visibility; standard NMHC Annual Meeting attendance is likely given its scale.",
+    "conferencesHost": "C&W publishes a recurring 'Multifamily Digest' research/insights series for clients; no evidence found of it hosting its own branded public multifamily conference.",
+    "docxFile": "Cushman_Wakefield.docx"
+  },
+  {
+    "slug": "Bozzuto",
+    "name": "Bozzuto",
+    "subtitle": "Diversified Real Estate Company — Greenbelt, MD",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 8,
+    "unitsManaged": 133117,
+    "ceo": "Toby Bozzuto",
+    "hq": "Greenbelt, MD",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held, founder-led since 1988.",
+    "tags": [
+      "Third-Party Manager",
+      "Developer"
+    ],
+    "classification": "Third-party property manager and developer — Bozzuto spans development, construction, management, and homebuilding of residential and mixed-use communities.",
+    "primaryRegion": "Mid-Atlantic (Maryland HQ — Greenbelt), with a portfolio spanning more than 20 states and roughly 440 communities.",
+    "secondaryRegion": "National — Bozzuto operates across 95+ locations per company materials, well beyond its Mid-Atlantic base.",
+    "stakeholders": [
+      {
+        "name": "Toby Bozzuto",
+        "title": "President & Chief Executive Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Thomas S. (Tom) Bozzuto",
+        "title": "Chairman, Co-Founder & Chief Culture Officer",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Bozzuto's public leadership pages, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "CEO Toby Bozzuto is a frequent commentator in The Wall Street Journal, Harvard Business Review, CNBC, and Bloomberg Media, and is a regular guest lecturer at Harvard, Georgetown, Cornell, University of Maryland, and Johns Hopkins; he also serves on the Harvard Joint Center for Housing Policy Advisory Board and ULI's Terwilliger Center advisory board.",
+    "conferencesHost": "No evidence found of Bozzuto hosting its own branded public industry conference.",
+    "docxFile": "Bozzuto.docx"
+  },
+  {
+    "slug": "WinnCompanies",
+    "name": "WinnCompanies",
+    "subtitle": "National Developer, Owner & Manager — Boston, MA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 9,
+    "unitsManaged": 122183,
+    "ceo": "Gilbert Winn",
+    "hq": "Boston, MA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager",
+      "Developer"
+    ],
+    "classification": "Third-party property manager and developer (via WinnResidential and WinnDevelopment), with a specific privatized-military-housing affiliate operated through a joint venture with Lendlease.",
+    "primaryRegion": "Northeast (Massachusetts HQ — Boston), with WinnResidential operations spanning 27 states plus Puerto Rico and Washington, D.C.",
+    "secondaryRegion": "Mid-Atlantic (WinnDevelopment has a dedicated Mid-Atlantic office handling ground-up and rehabilitation projects).",
+    "stakeholders": [
+      {
+        "name": "Gilbert Winn",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Boston, MA"
+      },
+      {
+        "name": "Ethan Ceplikas",
+        "title": "General Counsel & Chief Ethics Officer",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "WinnCompanies' public team page also profiles the president overseeing WinnResidential's 27-state, Puerto Rico, and D.C. operations (previously the executive in charge of Winn's Lendlease military-housing joint venture), but a clearly confirmed full name was not captured in the retrieved text. Sourced from winncompanies.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources; as a Top 10 NMHC manager, standard NMHC Annual Meeting/OPTECH attendance is likely.",
+    "conferencesHost": "No evidence found of WinnCompanies hosting its own branded public industry conference.",
+    "docxFile": "WinnCompanies.docx"
+  },
+  {
+    "slug": "ZRS_Management_LLC",
+    "name": "ZRS Management, LLC",
+    "subtitle": "National Third-Party Property Manager — Orlando, FL",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 10,
+    "unitsManaged": 113953,
+    "ceo": "Darren Pierce",
+    "hq": "Orlando, FL",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager (stand-alone; explicitly does not grow through acquisition, per CEO comments — organic growth only).",
+    "primaryRegion": "Southeast (Florida HQ — Orlando).",
+    "secondaryRegion": "Active in eight states nationally, serving institutional clients, partnerships, and individual owners.",
+    "stakeholders": [
+      {
+        "name": "Darren Pierce",
+        "title": "Chief Executive Officer & President (elevated Jan. 2025, succeeding Steve Buck)",
+        "tier": "1",
+        "loc": "Orlando, FL"
+      },
+      {
+        "name": "Steve Buck",
+        "title": "Former CEO (30-year tenure); remains on the Board of Directors in an advisory capacity",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Jackie Impellitier",
+        "title": "Chief Operating Officer (promoted from Vice President)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from ZRS Management's public press releases and Multifamily Dive/Multi-Housing News coverage, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "ZRS has been recognized on NMHC's Top 50 list for multiple consecutive years (a fact the company has publicized on LinkedIn); no specific named 2026 conference speaking engagement was confirmed.",
+    "conferencesHost": "No evidence found of ZRS hosting its own branded public industry conference.",
+    "docxFile": "ZRS_Management_LLC.docx"
+  },
+  {
+    "slug": "RAM_Partners_LLC",
+    "name": "RAM Partners LLC",
+    "subtitle": "National Third-Party Property Manager — Atlanta, GA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 16,
+    "unitsManaged": 85072,
+    "ceo": "Bill Leseman",
+    "hq": "Atlanta, GA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager, specializing in multifamily community management for third-party owners.",
+    "primaryRegion": "Southeast (Georgia HQ — Atlanta).",
+    "secondaryRegion": "National — RAM Partners manages apartments broadly across the United States for a range of third-party ownership clients.",
+    "stakeholders": [
+      {
+        "name": "Bill Leseman",
+        "title": "President (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "Corey Williams",
+        "title": "Chief Operating Officer & Managing Partner",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Grant Rice",
+        "title": "Chief Financial Officer",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from RAM Partners' public site and RocketReach, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of RAM Partners hosting its own branded public industry conference.",
+    "docxFile": "RAM_Partners_LLC.docx"
+  },
+  {
+    "slug": "Bell_Partners_Inc",
+    "name": "Bell Partners Inc",
+    "subtitle": "Institutional Owner-Operator — Greensboro, NC",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 18,
+    "unitsManaged": 81386,
+    "ceo": "Lili Dunn",
+    "hq": "Greensboro, NC",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Total assets have grown to almost $8B under current leadership.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator, with discretionary institutional investment vehicles (a dimension CEO Lili Dunn helped build both at Bell Partners and previously at AvalonBay).",
+    "primaryRegion": "Southeast (North Carolina HQ — Greensboro).",
+    "secondaryRegion": "National — as a Top 20 NMHC manager with nearly $8B in assets, Bell Partners' institutional investment mandate extends across major U.S. metros beyond the Southeast.",
+    "stakeholders": [
+      {
+        "name": "Lili Dunn",
+        "title": "Chief Executive Officer & President (CEO since 2022; President since 2016; joined 2010)",
+        "tier": "1",
+        "loc": "Greensboro, NC"
+      }
+    ],
+    "stakeholderNote": "Sourced from ULI's public knowledge/member profile for Lili Dunn, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "CEO Lili Dunn sits on NMHC's Executive Board (and chaired its Finance Committee 2006–2010), is Vice Chair of ULI's Multifamily Gold Council, and serves on AFIRE's Board of Directors and as a PREA member — placing her among the most institutionally connected executives on this list. She was named Executive of the Year by Multifamily Executive (2023) and MultiHousing News (2021).",
+    "conferencesHost": "No evidence found of Bell Partners hosting its own branded public industry conference.",
+    "docxFile": "Bell_Partners_Inc.docx"
+  },
+  {
+    "slug": "RangeWater_Real_Estate",
+    "name": "RangeWater Real Estate",
+    "subtitle": "National Developer & Third-Party Manager — Atlanta, GA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 23,
+    "unitsManaged": 72838,
+    "ceo": "Steven Shores",
+    "hq": "Atlanta, GA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager",
+      "Developer"
+    ],
+    "classification": "Third-party property manager and developer.",
+    "primaryRegion": "Southeast (Georgia HQ — Atlanta).",
+    "secondaryRegion": "Southwest — RangeWater has a dedicated Southwest Region managing director overseeing Sun Belt states including Arizona, Colorado, Utah, and Texas.",
+    "stakeholders": [
+      {
+        "name": "Steven Shores",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Atlanta, GA"
+      },
+      {
+        "name": "Tracie Yoder",
+        "title": "Managing Director, Southwest Region (property management)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from NAAHQ's Movers & Shakers coverage and NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of RangeWater hosting its own branded public industry conference.",
+    "docxFile": "RangeWater_Real_Estate.docx"
+  },
+  {
+    "slug": "CONAM_Management_Corporation",
+    "name": "CONAM Management Corporation",
+    "subtitle": "National Third-Party Property Manager — San Diego, CA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 28,
+    "unitsManaged": 62940,
+    "ceo": "Rob Singh",
+    "hq": "San Diego, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "West Coast (California HQ — San Diego).",
+    "secondaryRegion": "National — CONAM competes directly with peers like GID, Fairfield Residential, and Hawthorne Residential Partners across broadly overlapping U.S. markets, per competitor analysis.",
+    "stakeholders": [
+      {
+        "name": "Rob Singh",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "San Diego, CA"
+      }
+    ],
+    "stakeholderNote": "CONAM's broader executive bench was not independently confirmed in the sources retrieved; sourced from NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of CONAM hosting its own branded public industry conference.",
+    "docxFile": "CONAM_Management_Corporation.docx"
+  },
+  {
+    "slug": "Hawthorne_Residential_Partners",
+    "name": "Hawthorne Residential Partners",
+    "subtitle": "Third-Party Property Manager — Greensboro, NC",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 31,
+    "unitsManaged": 59078,
+    "ceo": "Samantha Davenport",
+    "hq": "Greensboro, NC",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded 2009.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager for institutional and private clients, also handling lease-up of new construction for developers.",
+    "primaryRegion": "Southeast (North Carolina HQ — Greensboro), with a stated focus on Texas and the broader Southeast U.S.",
+    "secondaryRegion": "Texas — explicitly named alongside the Southeast as a core operating region in company materials.",
+    "stakeholders": [
+      {
+        "name": "Samantha Davenport",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Greensboro, NC"
+      },
+      {
+        "name": "Shoff",
+        "title": "Founder (2009); previously founded Hawthorne Retail Partners (2005) and was an investments-team member at Bell Partners",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Phil Payonk",
+        "title": "Chief Investment Officer & Principal (joined 2012)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "The founder's first name was not clearly captured in the retrieved company bio text (referred to only as 'Shoff'); sourced from hrpliving.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "Hawthorne's leadership bio page notes NMHC membership for at least one senior executive; no specific named 2026 conference speaking engagement was confirmed.",
+    "conferencesHost": "No evidence found of Hawthorne hosting its own branded public industry conference.",
+    "docxFile": "Hawthorne_Residential_Partners.docx"
+  },
+  {
+    "slug": "Cardinal_Group_Management",
+    "name": "Cardinal Group Management",
+    "subtitle": "Fully Integrated Real Estate Investment, Development & Management Firm — Denver, CO",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 34,
+    "unitsManaged": 56874,
+    "ceo": "Alex O'Brien",
+    "hq": "Denver, CO",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Operating since 2008.",
+    "tags": [
+      "PE / Investment Fund",
+      "Third-Party Manager",
+      "Developer"
+    ],
+    "classification": "Spans multiple categories under one roof: PE / investment fund manager (Cardinal Group Investments sponsors private-equity real estate partnerships), third-party property manager (Cardinal Group Management), and developer/general contractor (Cardinal Group Construction).",
+    "primaryRegion": "Mountain West (Colorado HQ — Denver).",
+    "secondaryRegion": "National — Cardinal Group operates opportunistic and value-add investments and management assignments across the United States.",
+    "stakeholders": [
+      {
+        "name": "Alex O'Brien",
+        "title": "Co-Founder & Chief Executive Officer (CEO since May 2020)",
+        "tier": "1",
+        "loc": "Denver, CO"
+      },
+      {
+        "name": "Jason [surname not confirmed]",
+        "title": "Founding Partner & Chief Financial Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Eric [surname not confirmed]",
+        "title": "Co-Founder & Chief Investment Officer",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Two co-founders' full surnames were not clearly captured in the retrieved bio text (referred to only by first name); sourced from cardinalgroup.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Cardinal Group hosting its own branded public industry conference.",
+    "docxFile": "Cardinal_Group_Management.docx"
+  },
+  {
+    "slug": "Village_Green",
+    "name": "Village Green",
+    "subtitle": "Third-Party Property Manager — Southfield, MI",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 35,
+    "unitsManaged": 52985,
+    "ceo": "Diane Batayeh",
+    "hq": "Southfield, MI",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "Midwest (Michigan HQ — Southfield).",
+    "secondaryRegion": "National footprint typical of a Top 40 NMHC manager; specific regional weighting beyond the Michigan HQ was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Diane Batayeh",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Southfield, MI"
+      }
+    ],
+    "stakeholderNote": "Village Green's broader executive bench was not independently confirmed in the sources retrieved; sourced from NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Village Green hosting its own branded public industry conference.",
+    "docxFile": "Village_Green.docx"
+  },
+  {
+    "slug": "Pegasus_Residential",
+    "name": "Pegasus Residential",
+    "subtitle": "Third-Party Property Manager — Alpharetta, GA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 36,
+    "unitsManaged": 50000,
+    "ceo": "Jackie Ware",
+    "hq": "Alpharetta, GA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held. Founded 2009 by Lindy Ware and Debbie Conley.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager, positioned at the luxury/hands-on service tier of the industry.",
+    "primaryRegion": "Southeast (Georgia HQ — Alpharetta).",
+    "secondaryRegion": "National — Pegasus operates across more than ten states.",
+    "stakeholders": [
+      {
+        "name": "Jackie Ware",
+        "title": "Chief Strategy Officer (per company bio); listed as CEO on NMHC's 2026 list",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Yakov [surname not confirmed]",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Kurt Blanton",
+        "title": "Vice President, Corporate Controller (one of the first employees, joined 2009)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "NMHC's 2026 list names Jackie Ware as CEO, while Pegasus's own team page describes her as Chief Strategy Officer — likely reflecting a title update not yet fully synced across sources. The COO's surname was not clearly captured in the retrieved bio text. Sourced from pegasusresidential.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Pegasus hosting its own branded public industry conference.",
+    "docxFile": "Pegasus_Residential.docx"
+  },
+  {
+    "slug": "GoldOller",
+    "name": "GoldOller",
+    "subtitle": "Real Estate Investment & Management Firm — Philadelphia, PA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 39,
+    "unitsManaged": 45343,
+    "ceo": "Jake Hollinger",
+    "hq": "Philadelphia, PA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund",
+      "Third-Party Manager"
+    ],
+    "classification": "PE / investment fund manager and third-party property manager — GoldOller Real Estate Investments is founder-led by real estate entrepreneurs active across investment and management functions.",
+    "primaryRegion": "Mid-Atlantic/Northeast (Pennsylvania HQ — Philadelphia).",
+    "secondaryRegion": "National footprint typical of a Top 40 NMHC manager; specific regional weighting beyond the Philadelphia HQ was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Jake Hollinger",
+        "title": "President & Chief Operating Officer, Founding Member (per NMHC 2026 list, CEO)",
+        "tier": "1",
+        "loc": "Philadelphia, PA"
+      }
+    ],
+    "stakeholderNote": "GoldOller's broader executive bench was not independently confirmed beyond its 'GO Team' founders page; sourced from goldoller.com, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of GoldOller hosting its own branded public industry conference.",
+    "docxFile": "GoldOller.docx"
+  },
+  {
+    "slug": "Elmington",
+    "name": "Elmington",
+    "subtitle": "Diversified Real Estate Investment, Development & Management Firm — Nashville, TN",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 41,
+    "unitsManaged": 44081,
+    "ceo": "Cary Rosenblum",
+    "hq": "Nashville, TN",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Developer",
+      "Third-Party Manager",
+      "Syndicator"
+    ],
+    "classification": "Spans developer, third-party property manager, and (via its LIHTC affordable-housing development work) a syndicator-adjacent role — organized into seven divisions: Property Management, Affordable Housing Development, Commercial Property Investment & Management, Construction, Single-Family Build-to-Rent, Senior Living, and a nonprofit (Elevates).",
+    "primaryRegion": "Southeast (Tennessee HQ — Nashville).",
+    "secondaryRegion": "National — Elmington operates across 13–28 states depending on the source/period cited, spanning affordable, market-rate, senior, and build-to-rent housing.",
+    "stakeholders": [
+      {
+        "name": "Cary A. Rosenblum",
+        "title": "Chief Executive Officer & Co-Founder",
+        "tier": "1",
+        "loc": "Nashville, TN"
+      },
+      {
+        "name": "Ben [surname not confirmed]",
+        "title": "Senior leadership (foster-care/child-welfare advocacy noted in bio)",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Hunter [surname not confirmed]",
+        "title": "Leads Elmington's LIHTC affordable-housing development portfolio (4% bond and 9% competitive tax credit deals)",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Two executives' surnames were not clearly captured in the retrieved bio text; sourced from oneelmington.com and ZoomInfo, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Elmington hosting its own branded public industry conference.",
+    "docxFile": "Elmington.docx"
+  },
+  {
+    "slug": "SRG_Residential",
+    "name": "SRG Residential",
+    "subtitle": "Third-Party Property Manager — Newport Beach, CA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 43,
+    "unitsManaged": 43527,
+    "ceo": "Chris Payne",
+    "hq": "Newport Beach, CA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "West Coast (California HQ — Newport Beach).",
+    "secondaryRegion": "National footprint typical of a Top 50 NMHC manager; specific regional weighting beyond the California HQ was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Chris Payne",
+        "title": "Chief Executive Officer (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "Newport Beach, CA"
+      }
+    ],
+    "stakeholderNote": "SRG Residential's broader executive bench was not independently confirmed in the sources retrieved; sourced from NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of SRG hosting its own branded public industry conference.",
+    "docxFile": "SRG_Residential.docx"
+  },
+  {
+    "slug": "Drucker_Falk",
+    "name": "Drucker + Falk",
+    "subtitle": "Third-Party Property Manager — Newport News, VA",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 44,
+    "unitsManaged": 42016,
+    "ceo": "Wendy Drucker, Kellie Falk, David Falk",
+    "hq": "Newport News, VA",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "Mid-Atlantic (Virginia HQ — Newport News).",
+    "secondaryRegion": "National footprint typical of a Top 50 NMHC manager; specific regional weighting beyond the Virginia HQ was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Wendy Drucker",
+        "title": "Co-Leadership (per NMHC 2026 list, listed alongside Kellie Falk and David Falk as CEO)",
+        "tier": "1",
+        "loc": "Newport News, VA"
+      },
+      {
+        "name": "Kellie Falk",
+        "title": "Co-Leadership (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "David Falk",
+        "title": "Co-Leadership (per NMHC 2026 list)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "NMHC's 2026 list names all three as the company's leadership jointly; Drucker + Falk's public leadership page did not yield additional confirmable names beyond NMHC data in the sources retrieved, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Drucker + Falk hosting its own branded public industry conference.",
+    "docxFile": "Drucker_Falk.docx"
+  },
+  {
+    "slug": "Kairoi_Residential",
+    "name": "Kairoi Residential",
+    "subtitle": "Vertically Integrated Multifamily Investor & Developer — San Antonio, TX",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 45,
+    "unitsManaged": 40791,
+    "ceo": "Mike Lynd, Jr.",
+    "hq": "San Antonio, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "PE / Investment Fund",
+      "Developer"
+    ],
+    "classification": "PE / investment fund manager and developer — Kairoi's principals co-founded acquisition (2003) and development (2006) partnerships before forming Kairoi, and CEO Michael Lynd has invested in/developed/disposed of $9.8B+ of real estate.",
+    "primaryRegion": "Texas/South-Central (San Antonio HQ).",
+    "secondaryRegion": "National — notable projects span Austin, Chicago, Dallas, Denver, and Miami, indicating a genuinely national investment and development footprint beyond Texas.",
+    "stakeholders": [
+      {
+        "name": "Michael J. Lynd, Jr.",
+        "title": "Chief Executive Officer & Co-Founder",
+        "tier": "1",
+        "loc": "San Antonio, TX"
+      }
+    ],
+    "stakeholderNote": "Sourced from Kairoi's public team page, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Kairoi hosting its own branded public industry conference.",
+    "docxFile": "Kairoi_Residential.docx"
+  },
+  {
+    "slug": "Valiant_Residential",
+    "name": "Valiant Residential",
+    "subtitle": "Third-Party Property Manager — Dallas, TX",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 46,
+    "unitsManaged": 40744,
+    "ceo": "Craig Lashley",
+    "hq": "Dallas, TX",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "Texas/South-Central (Dallas HQ).",
+    "secondaryRegion": "National footprint typical of a Top 50 NMHC manager; specific regional weighting beyond the Texas HQ was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Craig Lashley",
+        "title": "President (per NMHC 2026 list, CEO)",
+        "tier": "1",
+        "loc": "Dallas, TX"
+      },
+      {
+        "name": "Richard Graham",
+        "title": "Vice President of Finance and Accounting",
+        "tier": "2",
+        "loc": "—"
+      },
+      {
+        "name": "Tanya Morales",
+        "title": "Vice President of Property Operations",
+        "tier": "2",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from RocketReach org-chart data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Valiant hosting its own branded public industry conference.",
+    "docxFile": "Valiant_Residential.docx"
+  },
+  {
+    "slug": "Mission_Rock_Residential",
+    "name": "Mission Rock Residential",
+    "subtitle": "Third-Party Property Manager — Denver, CO",
+    "ownerRank": null,
+    "unitsOwned": null,
+    "mgrRank": 48,
+    "unitsManaged": 37145,
+    "ceo": "Meredith Wright",
+    "hq": "Denver, CO",
+    "publicPrivate": "Private",
+    "publicPrivateDetail": "Privately held.",
+    "tags": [
+      "Third-Party Manager"
+    ],
+    "classification": "Third-party property manager.",
+    "primaryRegion": "Mountain West (Colorado HQ — Denver).",
+    "secondaryRegion": "National footprint typical of a Top 50 NMHC manager; specific regional weighting beyond the Colorado HQ was not independently confirmed in public sources.",
+    "stakeholders": [
+      {
+        "name": "Meredith Wright",
+        "title": "Chief Executive Officer (appointed Dec. 2025, succeeding Pat Hutchison)",
+        "tier": "1",
+        "loc": "Denver, CO"
+      },
+      {
+        "name": "Pat Hutchison",
+        "title": "Board Chair (transitioned from CEO, Dec. 2025)",
+        "tier": "1",
+        "loc": "—"
+      }
+    ],
+    "stakeholderNote": "Sourced from Investors Hangout coverage of the December 2025 leadership transition and NMHC data, not the Contacts-tab spreadsheet.",
+    "conferencesSpeak": "No specific named 2026 conference speaking engagement was confirmed in public sources.",
+    "conferencesHost": "No evidence found of Mission Rock hosting its own branded public industry conference.",
+    "docxFile": "Mission_Rock_Residential.docx"
+  },
+  {
+    "slug": "AvalonBay_Communities_Inc",
+    "name": "AvalonBay Communities, Inc.",
+    "subtitle": "Publicly Traded REIT — Arlington, VA (pending merger of equals with Equity Residential)",
+    "ownerRank": 4,
+    "unitsOwned": 87501,
+    "mgrRank": 14,
+    "unitsManaged": 87196,
+    "ceo": "Benjamin W. Schall",
+    "hq": "Arlington, VA",
+    "publicPrivate": "Public",
+    "publicPrivateDetail": "Publicly traded (NYSE: AVB). AvalonBay is a REIT (real estate investment trust) — pending the Equity Residential merger, after which the combined company will continue as a public entity under a new name.",
+    "tags": [
+      "Institutional"
+    ],
+    "classification": "Institutional owner-operator-developer (public REIT).",
+    "primaryRegion": "Historic coastal gateway markets: New England (Boston), New York/New Jersey, Washington D.C./Mid-Atlantic, Seattle, and Northern & Southern California.",
+    "secondaryRegion": "Expansion (\"new\") markets in the Sun Belt — including Raleigh-Durham, Charlotte, Southeast Florida, Dallas, Austin, and Denver — as AvalonBay diversifies beyond its traditional coastal footprint.",
+    "stakeholders": [
+      {
+        "name": "Benjamin Schall",
+        "title": "Chief Executive Officer & President — to lead the combined company post-merger",
+        "tier": "1",
+        "loc": "Arlington, VA"
+      },
+      {
+        "name": "Sean Breslin",
+        "title": "Chief Operating Officer",
+        "tier": "1",
+        "loc": "Arlington, VA"
+      },
+      {
+        "name": "Alan Buckelew",
+        "title": "Board Member",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Roslyn RussoVenditti",
+        "title": "Executive Assistant to the CEO & President",
+        "tier": "1",
+        "loc": "Arlington, VA"
+      },
+      {
+        "name": "Kevin O'Shea",
+        "title": "Chief Financial Officer — to become EVP & CFO of the combined company",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Matthew Birenbaum",
+        "title": "Chief Investment Officer — to become EVP & Chief Development Officer of the combined company",
+        "tier": "1",
+        "loc": "—"
+      },
+      {
+        "name": "Steve Angerman",
+        "title": "Director, Portfolio Maintenance",
+        "tier": "2",
+        "loc": "San Francisco, CA"
+      },
+      {
+        "name": "Vanessa Cazares",
+        "title": "Senior Director, Portfolio Operations",
+        "tier": "2",
+        "loc": "Dallas, TX"
+      }
+    ],
+    "stakeholderNote": "Contacts-tab data (Tier 1–2 rows) is retained from the original profile; post-merger roles for O'Shea and Birenbaum were added from public SEC filings/press releases dated June 8, 2026.",
+    "conferencesSpeak": "As a public REIT, AvalonBay executives regularly present at NAREIT investor conferences (e.g., REITworld) and quarterly earnings calls, in addition to NMHC's Annual Meeting and industry events.",
+    "conferencesHost": "No evidence found of AvalonBay hosting its own branded public industry conference (beyond standard investor-day / earnings-call events typical of a public REIT).",
+    "docxFile": "AvalonBay_Communities_Inc.docx"
+  }
+];
+
+const TAG_COLORS = {
+  "Institutional": {dot:"#385572", bg:"#E1E7EE", fg:"#385572"},
+  "PE / Investment Fund": {dot:"#6C4A66", bg:"#EBE1E8", fg:"#6C4A66"},
+  "Regional / Local": {dot:"#4C6C5A", bg:"#E1EAE3", fg:"#4C6C5A"},
+  "Syndicator": {dot:"#A2652E", bg:"#F2E4D3", fg:"#7E4E24"},
+  "Third-Party Manager": {dot:"#51606A", bg:"#E7EBEC", fg:"#51606A"},
+  "Developer": {dot:"#8A5424", bg:"#F2E4D3", fg:"#7E4E24"},
+};
+const ALL_TAGS = ["Institutional","PE / Investment Fund","Regional / Local","Syndicator","Third-Party Manager","Developer"];
+
+let state = {
+  search:"",
+  tags:new Set(),
+  structure:"all",
+  sortKey:"rank",
+  view:"table",
+};
+
+function compositeRank(c){
+  if (c.ownerRank!=null) return c.ownerRank;
+  if (c.mgrRank!=null) return 1000 + c.mgrRank;
+  return 9999;
+}
+
+function fmt(n){ return n==null ? null : n.toLocaleString('en-US'); }
+
+function renderStats(){
+  const totalOwned = DATA.reduce((s,c)=>s+(c.unitsOwned||0),0);
+  const totalManaged = DATA.reduce((s,c)=>s+(c.unitsManaged||0),0);
+  const pubCount = DATA.filter(c=>c.publicPrivate==='Public').length;
+  const privCount = DATA.length - pubCount;
+  const stats = [
+    [DATA.length, "Companies indexed"],
+    [fmt(totalOwned), "Units owned (sum)"],
+    [fmt(totalManaged), "Units managed (sum)"],
+    [pubCount, "Publicly traded"],
+    [privCount, "Privately held"],
+  ];
+  document.getElementById('statsStrip').innerHTML = stats.map(([num,lbl])=>
+    `<div class="stat"><div class="num">${num}</div><div class="lbl">${lbl}</div></div>`
+  ).join('');
+}
+
+function renderChips(){
+  const el = document.getElementById('tagChips');
+  el.innerHTML = ALL_TAGS.map(t=>{
+    const c = TAG_COLORS[t];
+    const active = state.tags.has(t) ? 'active' : '';
+    return `<span class="chip ${active}" data-tag="${t}"><span class="dot" style="background:${c.dot}"></span>${t}</span>`;
+  }).join('');
+  el.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const t = chip.dataset.tag;
+      if (state.tags.has(t)) state.tags.delete(t); else state.tags.add(t);
+      renderAll();
+    });
+  });
+}
+
+function getFiltered(){
+  let rows = DATA.filter(c=>{
+    if (state.tags.size>0 && !c.tags.some(t=>state.tags.has(t))) return false;
+    if (state.structure!=='all' && c.publicPrivate!==state.structure) return false;
+    if (state.search){
+      const hay = (c.name+' '+c.hq+' '+c.ceo+' '+c.primaryRegion+' '+c.secondaryRegion+' '+c.subtitle).toLowerCase();
+      if (!hay.includes(state.search.toLowerCase())) return false;
+    }
+    return true;
+  });
+  rows.sort((a,b)=>{
+    if (state.sortKey==='rank') return compositeRank(a)-compositeRank(b);
+    if (state.sortKey==='name') return a.name.localeCompare(b.name);
+    if (state.sortKey==='unitsOwned') return (b.unitsOwned||-1)-(a.unitsOwned||-1);
+    if (state.sortKey==='unitsManaged') return (b.unitsManaged||-1)-(a.unitsManaged||-1);
+    return 0;
+  });
+  return rows;
+}
+
+function tagPillsHTML(tags){
+  return tags.map(t=>{
+    const c = TAG_COLORS[t] || {bg:"#eee",fg:"#333"};
+    return `<span class="tagpill" style="background:${c.bg};color:${c.fg}">${t}</span>`;
+  }).join('');
+}
+
+function renderTable(rows){
+  const ppDot = c => c.publicPrivate==='Public' ? 'var(--steel)' : 'var(--ink-faint)';
+  let html = `<table><thead><tr>
+    <th data-sort="rank">Rank <span class="arrow">${state.sortKey==='rank'?'▼':''}</span></th>
+    <th data-sort="name">Company <span class="arrow">${state.sortKey==='name'?'▼':''}</span></th>
+    <th data-sort="unitsOwned">Owner <span class="arrow">${state.sortKey==='unitsOwned'?'▼':''}</span></th>
+    <th data-sort="unitsManaged">Manager <span class="arrow">${state.sortKey==='unitsManaged'?'▼':''}</span></th>
+    <th>Classification</th>
+    <th>Structure</th>
+    <th>HQ</th>
+  </tr></thead><tbody>`;
+  rows.forEach(c=>{
+    html += `<tr data-slug="${c.slug}">
+      <td class="cell-rank">${c.ownerRank ?? '—'}<span class="sub">${c.ownerRank?'owner':''}</span></td>
+      <td class="cell-name"><div class="co">${c.name}</div><div class="sub">${c.subtitle}</div></td>
+      <td class="cell-units">${fmt(c.unitsOwned) ?? '<span class="dash">—</span>'}<span class="lbl">${c.ownerRank?('#'+c.ownerRank):''}</span></td>
+      <td class="cell-units">${fmt(c.unitsManaged) ?? '<span class="dash">—</span>'}<span class="lbl">${c.mgrRank?('#'+c.mgrRank):''}</span></td>
+      <td>${tagPillsHTML(c.tags)}</td>
+      <td><span class="pp-dot"><span class="d" style="background:${ppDot(c)}"></span>${c.publicPrivate}</span></td>
+      <td class="hq-cell">${c.hq}</td>
+    </tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById('tableView').innerHTML = html;
+  document.querySelectorAll('#tableView thead th[data-sort]').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      state.sortKey = th.dataset.sort;
+      document.getElementById('sortSelect').value = state.sortKey;
+      renderAll();
+    });
+  });
+  document.querySelectorAll('#tableView tbody tr').forEach(tr=>{
+    tr.addEventListener('click', ()=>openPanel(tr.dataset.slug));
+  });
+}
+
+function renderCards(rows){
+  let html = `<div class="cards">`;
+  rows.forEach(c=>{
+    html += `<div class="card" data-slug="${c.slug}">
+      <div class="rank-row">
+        <span class="rank">${c.ownerRank ? '#'+c.ownerRank+' owner' : (c.mgrRank ? '#'+c.mgrRank+' mgr' : '')}</span>
+      </div>
+      <h3>${c.name}</h3>
+      <div class="sub">${c.subtitle}</div>
+      <div class="units-row">
+        <div><span class="lbl">Owned</span><span>${fmt(c.unitsOwned) ?? '—'}</span></div>
+        <div><span class="lbl">Managed</span><span>${fmt(c.unitsManaged) ?? '—'}</span></div>
+      </div>
+      <div class="tags">${tagPillsHTML(c.tags)}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById('cardsView').innerHTML = html;
+  document.querySelectorAll('#cardsView .card').forEach(card=>{
+    card.addEventListener('click', ()=>openPanel(card.dataset.slug));
+  });
+}
+
+function openPanel(slug){
+  const c = DATA.find(x=>x.slug===slug);
+  if (!c) return;
+  const ppColor = c.publicPrivate==='Public' ? 'var(--steel)' : 'var(--ink-faint)';
+  let stakeRows = c.stakeholders.map(s=>
+    `<tr><td>${s.name}</td><td>${s.title}</td><td><span class="tier-badge">T${s.tier}</span></td><td>${s.loc||'—'}</td></tr>`
+  ).join('');
+  const panel = document.getElementById('panel');
+  panel.innerHTML = `
+    <div class="panel-head">
+      <button class="panel-close" id="panelClose">&times;</button>
+      <div class="eyebrow">${c.hq || ''}</div>
+      <h2>${c.name}</h2>
+      <div class="sub">${c.subtitle}</div>
+    </div>
+    <div class="panel-body">
+
+      <div class="panel-section">
+        <h4>Portfolio &amp; NMHC ranking</h4>
+        <div class="rank-grid">
+          <div class="rank-box">
+            <div class="num">${c.ownerRank ?? '—'}</div>
+            <div class="lbl">Owner rank (2026)</div>
+            <div class="units">${fmt(c.unitsOwned) ?? 'Not on Owners list'}</div>
+          </div>
+          <div class="rank-box">
+            <div class="num">${c.mgrRank ?? '—'}</div>
+            <div class="lbl">Manager rank (2026)</div>
+            <div class="units">${fmt(c.unitsManaged) ?? 'Not on Managers list'}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h4>Ownership &amp; classification</h4>
+        <div class="pp-line"><span class="d" style="background:${ppColor}"></span><strong>${c.publicPrivate}</strong></div>
+        <p>${c.publicPrivateDetail}</p>
+        <div class="tags" style="margin-bottom:8px;">${tagPillsHTML(c.tags)}</div>
+        <p>${c.classification}</p>
+      </div>
+
+      <div class="panel-section">
+        <h4>Regional footprint</h4>
+        <div class="region-block">
+          <div class="rlbl">Primary</div>
+          <p>${c.primaryRegion}</p>
+        </div>
+        <div class="region-block">
+          <div class="rlbl">Secondary</div>
+          <p>${c.secondaryRegion}</p>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h4>Key stakeholders</h4>
+        <table class="stake-table">
+          <thead><tr><th>Name</th><th>Title</th><th>Tier</th><th>Location</th></tr></thead>
+          <tbody>${stakeRows || '<tr><td colspan="4">No stakeholder data captured.</td></tr>'}</tbody>
+        </table>
+        ${c.stakeholderNote ? `<div class="note-box">${c.stakeholderNote}</div>` : ''}
+      </div>
+
+      <div class="panel-section">
+        <h4>Industry conference presence</h4>
+        <p><strong>Speaking / attendance —</strong> ${c.conferencesSpeak}</p>
+        <p><strong>Hosted by company —</strong> ${c.conferencesHost}</p>
+      </div>
+
+    </div>
+  `;
+  document.getElementById('panelClose').addEventListener('click', closePanel);
+  panel.classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closePanel(){
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('backdrop').addEventListener('click', closePanel);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePanel(); });
+
+function renderAll(){
+  renderChips();
+  const rows = getFiltered();
+  document.getElementById('countLine').textContent = `Showing ${rows.length} of ${DATA.length} companies`;
+  if (state.view==='table'){ renderTable(rows); } else { renderCards(rows); }
+  const anyFilter = state.search || state.tags.size>0 || state.structure!=='all';
+  document.getElementById('resetLink').style.display = anyFilter ? 'inline' : 'none';
+}
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  state.search = e.target.value;
+  renderAll();
+});
+document.getElementById('structureSeg').addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  state.structure = btn.dataset.val;
+  document.querySelectorAll('#structureSeg button').forEach(b=>b.classList.toggle('active', b===btn));
+  renderAll();
+});
+document.getElementById('sortSelect').addEventListener('change', e=>{
+  state.sortKey = e.target.value;
+  renderAll();
+});
+document.querySelector('.view-toggle').addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  state.view = btn.dataset.val;
+  document.querySelectorAll('.view-toggle button').forEach(b=>b.classList.toggle('active', b===btn));
+  document.getElementById('tableView').style.display = state.view==='table' ? '' : 'none';
+  document.getElementById('cardsView').style.display = state.view==='cards' ? '' : 'none';
+  renderAll();
+});
+document.getElementById('resetLink').addEventListener('click', ()=>{
+  state = {search:"", tags:new Set(), structure:"all", sortKey:"rank", view:state.view};
+  document.getElementById('searchInput').value='';
+  document.getElementById('sortSelect').value='rank';
+  document.querySelectorAll('#structureSeg button').forEach(b=>b.classList.toggle('active', b.dataset.val==='all'));
+  renderAll();
+});
+
+renderStats();
+renderAll();
+</script>
+</body>
+</html>
